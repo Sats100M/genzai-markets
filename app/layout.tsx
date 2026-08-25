@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import './site.css'
 import './graphics.css'
+import './doc.css'
 import { Texture } from './components/graphics.tsx'
 
 const TITLE = 'Genzai · scored calls on stocks and crypto'
