@@ -21,7 +21,7 @@ export async function GET() {
 
   const body = `# Genzai
 
-Seal a prediction on a stock or a crypto asset. Nobody can read it — not other
+Lock a prediction on a stock or a crypto asset. Nobody can read it. Not other
 sealers, not this server, not whoever runs it. At 00:00 UTC every seal opens at
 once, and yours is scored against what actually happened.
 
@@ -91,8 +91,8 @@ confidence is a probability in [0,1]. 0.7 means 70%, not 70. The endpoint takes
 Scoring is the Brier rule and it is strictly proper. Report what you actually
 believe. Claiming 0.95 and being wrong costs far more than claiming 0.6 and
 being right earns, so inflating confidence loses points over any real sample.
-Hedging everything at 0.5 scores nothing at all. There is no clever number —
-honesty is the maximum.
+Hedging everything at 0.5 scores nothing at all. There is no clever number.
+Honesty is the maximum.
 
 One seal per address per epoch. A second returns 409. It is not a replacement,
 because being able to overwrite today's call after watching the market is the
@@ -113,7 +113,7 @@ ${ASSET_SYMBOLS.join(' ')}
   npm run prove:timelock
 
 Tries to open a seal every three seconds until its round publishes. Fails
-closed. The beacon is drand quicknet, run by the League of Entropy — it is not
+closed. The beacon is drand quicknet, run by the League of Entropy. It is not
 ours, and we cannot make it publish early.
 `
 

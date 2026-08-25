@@ -85,7 +85,7 @@ export function Share({ epoch, sealer }: { epoch: number; sealer?: string }) {
     : `/api/card/index?e=${epoch}`
   const text = sealer
     ? 'Sealed this before anyone could see it. Opened at 00:00 UTC.'
-    : `The Genzai Index — epoch ${epoch}. Everyone sealed blind. Everything opened at once.`
+    : `The Genzai Index, epoch ${epoch}. Everyone sealed blind. Everything opened at once.`
   const intent =
     `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}` +
     `&url=${encodeURIComponent('https://genzai.markets')}`
@@ -116,7 +116,7 @@ export function Foot() {
   return (
     <footer>
       <b>Sealing is free and nothing here holds your funds.</b> A seal is a statement of belief, not
-      an order — Genzai places no trades and gives no advice. Timelock encryption comes from drand
+      an order. Genzai places no trades and gives no advice. Timelock encryption comes from drand
       quicknet (League of Entropy), so whether a seal can be opened is a property of time rather
       than of permissions: no operator can read one early, and no operator can stop one from opening.
       <div className="foot-links">

@@ -23,7 +23,7 @@ export function Texture() {
       <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute' }}>
         <defs>
           {/* Fine noise, small displacement. Coarse noise at a large scale tears
-              a 3px stroke into dashes instead of fraying it — the frequency has
+              a 3px stroke into dashes instead of fraying it. The frequency has
               to sit well above the stroke width for the edge to read as ink. */}
           <filter id="ink-bleed" x="-25%" y="-25%" width="150%" height="150%">
             <feTurbulence type="fractalNoise" baseFrequency="1.35" numOctaves="2" seed="7" result="noise" />

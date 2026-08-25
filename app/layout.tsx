@@ -4,9 +4,9 @@ import './site.css'
 import './graphics.css'
 import { Texture } from './components/graphics.tsx'
 
-const TITLE = 'Genzai — scored calls on stocks and crypto'
+const TITLE = 'Genzai · scored calls on stocks and crypto'
 const DESC =
-  'Analysts publish price targets nobody grades. Seal a call on stocks or crypto — nobody can read it, not even this site — and at 00:00 UTC every seal opens at once and gets scored against the print.'
+  'Analysts publish price targets nobody grades. Lock a call on stocks or crypto. Nobody can read it, not even this site. At 00:00 UTC every call opens at once and gets scored against the print.'
 
 export const metadata: Metadata = {
   title: TITLE,

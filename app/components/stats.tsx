@@ -57,10 +57,10 @@ const num = (n: number) => n.toLocaleString()
 /** The measure of the thing, in four numbers. */
 export function LiveStats({ stats }: { stats: Stats | null }) {
   const cells: Array<{ v: string; l: string }> = [
-    { v: stats ? num(stats.assetsSupported) : '—', l: 'assets settleable' },
-    { v: stats ? num(stats.totalSeals) : '—', l: 'seals on record' },
-    { v: stats ? num(stats.uniqueSealers) : '—', l: 'sealers' },
-    { v: stats ? num(stats.unlockRound) : '—', l: 'drand round' },
+    { v: stats ? num(stats.assetsSupported) : '..', l: 'assets settleable' },
+    { v: stats ? num(stats.totalSeals) : '..', l: 'seals on record' },
+    { v: stats ? num(stats.uniqueSealers) : '..', l: 'sealers' },
+    { v: stats ? num(stats.unlockRound) : '..', l: 'drand round' },
   ]
   return (
     <div className="lstats">
@@ -86,7 +86,7 @@ export function LiveIndex({ stats }: { stats: Stats | null }) {
   if (!stats.latest || stats.latest.index.assets.length === 0) {
     return (
       <div className="pv-wait">
-        Nothing has opened yet. The first index publishes at 00:00 UTC — this space stays
+        Nothing has opened yet. The first index publishes at 00:00 UTC. This space stays
         empty until it does rather than showing you an example.
       </div>
     )
@@ -130,11 +130,11 @@ export function Ticker({
   const cells: Array<[string, string]> = [
     ['epoch', String(epoch)],
     ['reveals in', label],
-    ['sealed today', stats ? num(stats.sealsToday) : '—'],
-    ['on record', stats ? num(stats.totalSeals) : '—'],
-    ['sealers', stats ? num(stats.uniqueSealers) : '—'],
-    ['assets', stats ? num(stats.assetsSupported) : '—'],
-    ['drand round', stats ? num(stats.unlockRound) : '—'],
+    ['sealed today', stats ? num(stats.sealsToday) : '..'],
+    ['on record', stats ? num(stats.totalSeals) : '..'],
+    ['sealers', stats ? num(stats.uniqueSealers) : '..'],
+    ['assets', stats ? num(stats.assetsSupported) : '..'],
+    ['drand round', stats ? num(stats.unlockRound) : '..'],
   ]
   return (
     <div className="ticker">

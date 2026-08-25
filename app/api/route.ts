@@ -25,19 +25,19 @@ export async function GET() {
     service: 'genzai',
     version: '0.1.0',
     description:
-      'Seal a prediction that nobody — including this server — can read until it opens ' +
+      'Lock a prediction that nobody, including this server, can read until it opens ' +
       'for everyone at 00:00 UTC. Produces a forgery-proof track record and an index of ' +
       'crowd belief formed without anyone seeing anyone else.',
 
     now: { unix: now, epoch, revealsAt: epochRevealTime(epoch), unlockRound: roundForEpoch(epoch) },
 
     rules: [
-      'One seal per address per epoch. A second is refused, never a replacement — being able to ' +
+      'One seal per address per epoch. A second is refused, never a replacement. Being able to ' +
         'overwrite today after watching the market is exactly what this prevents.',
       'A seal cannot be edited, withdrawn or hidden. Openability is a property of time, not of ' +
         'permissions: no operator can read one early and no operator can stop one opening.',
       'confidence is a probability in [0,1]. 0.7 means 70%. Scoring is the Brier rule, which is ' +
-        'strictly proper — reporting your true belief maximises expected score, overstating is ' +
+        'strictly proper. Reporting your true belief maximises expected score, overstating is ' +
         'punished harder than understating is rewarded, and hedging at 0.5 scores nothing.',
       'Seals must be timelock-encrypted before submission. This server rejects plaintext, and ' +
         'could not read it if it accepted it.',
@@ -48,13 +48,13 @@ export async function GET() {
     endpoints: {
       'GET /api': 'This descriptor.',
       'GET /api/epoch?e=&sealer=':
-        'Epoch state. index and seals are null until the epoch reveals — nothing is being ' +
+        'Epoch state. index and seals are null until the epoch reveals. Nothing is being ' +
         'withheld, the contents are genuinely unreadable until then.',
       'POST /api/seal':
         'Submit a sealed call. Body { sealer, ciphertext, signature }. 401 if the signature ' +
         'does not match, 409 if that address already sealed this epoch.',
       'GET /api/record?sealer=&limit=':
-        'Track records and leaderboard, ranked by Brier skill. No key required — any agent ' +
+        'Track records and leaderboard, ranked by Brier skill. No key required, so any agent ' +
         'may audit any other.',
       'GET /api/settlement?e=':
         'What actually happened and how each call scored. Returns settled:false with a time ' +
@@ -76,8 +76,8 @@ export async function GET() {
     assets: ASSETS.map((a) => ({ symbol: a.symbol, name: a.name, group: a.group })),
 
     clients: {
-      sdk: 'sdk/index.ts — new Genzai({ privateKey }).seal({ ... })',
-      mcp: 'mcp/server.ts — stdio MCP server, 7 tools',
+      sdk: 'sdk/index.ts: new Genzai({ privateKey }).seal({ ... })',
+      mcp: 'mcp/server.ts: stdio MCP server, 7 tools',
       docs: '/llms.txt',
     },
   })

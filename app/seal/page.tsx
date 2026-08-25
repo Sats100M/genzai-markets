@@ -110,7 +110,7 @@ export default function SealPage() {
 
         <section className="tension rv">
           <div>
-            <div className="n">{state ? state.sealCount.toLocaleString() : '—'}</div>
+            <div className="n">{state ? state.sealCount.toLocaleString() : '..'}</div>
             <div className="l">sealed today</div>
           </div>
           <div>
@@ -133,7 +133,7 @@ export default function SealPage() {
             <div className="hanko">封</div>
             <h3>Your call is sealed.</h3>
             <p>
-              It cannot be read, edited or withdrawn — by you or by anyone else. At 00:00 UTC it
+              It cannot be read, edited or withdrawn by you or by anyone else. At 00:00 UTC it
               opens on its own, alongside every other seal. Miss a day and the streak resets;
               there is no way to backfill one.
             </p>
@@ -172,12 +172,12 @@ export default function SealPage() {
                 onChange={(e) => setConfidence(+e.target.value)} />
               <div className="dial-note">
                 Scored by Brier rule. Claiming 99% and being wrong costs far more than claiming
-                60% and being right earns — so overstating this is never worth it.
+                60% and being right earns, so overstating this is never worth it.
               </div>
             </div>
 
             <input className="why" value={why} maxLength={140}
-              placeholder="why? — opens with everything else"
+              placeholder="why? opens with everything else"
               onChange={(e) => setWhy(e.target.value)} />
 
             <button className="big-btn" onClick={seal} disabled={busy}>

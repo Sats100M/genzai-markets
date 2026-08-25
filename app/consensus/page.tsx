@@ -66,7 +66,7 @@ export default function ConsensusPage() {
             <div className="hanko small">封</div>
             <b>{state.sealCount.toLocaleString()} seals, all closed.</b>
             <span>
-              Contents are unreadable until 00:00 UTC — by everyone, including this site.
+              Contents are unreadable until 00:00 UTC by everyone, including this site.
               Come back when the beacon publishes.
             </span>
           </div>

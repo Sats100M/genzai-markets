@@ -26,14 +26,14 @@ export default function TokenPage() {
           <div className="kicker">why a token exists at all</div>
           <h3>Without stake, the index is free to capture.</h3>
           <p className="lede">
-            The index is the product. The moment it is worth reading, it is worth manipulating —
+            The index is the product. The moment it is worth reading, it is worth manipulating,
             and anyone can create ten thousand wallets for nothing. A consensus that costs nothing
             to flood is not a consensus.
           </p>
           <p className="lede">
             So weight in the index scales with staked GENZAI. The cost of capturing the index
             becomes the cost of acquiring the token, which is the same structure that secures a
-            proof-of-stake chain. This is not a bolted-on utility — remove it and the product is
+            proof-of-stake chain. This is not a bolted-on utility. Remove it and the product is
             trivially broken.
           </p>
           <div className="pull">
@@ -54,7 +54,7 @@ export default function TokenPage() {
               <div className="mr-head"><b>Weight</b><span className="live-tag">designed</span></div>
               <p>
                 Staking raises your seal&apos;s weight in the index. Weight is influence over what
-                the consensus says — nothing else. It does not buy you a better score.
+                the consensus says, nothing else. It does not buy you a better score.
               </p>
             </div>
             <div className="mech-row">
@@ -89,7 +89,7 @@ export default function TokenPage() {
           <h3>Same contract. Nothing reissued.</h3>
           <p className="lede">
             GENZAI launched on Virtuals in January 2025 and went dormant. It is being revived on
-            the original contract rather than relaunched — the holders who are still there are
+            the original contract rather than relaunched. The holders who are still there are
             still there.
           </p>
           <div className="addr">
@@ -106,8 +106,8 @@ export default function TokenPage() {
           <h3>What is actually shipped.</h3>
           <div className="status">
             <div className="st done"><b>Live</b><span>Timelock sealing, epoch and beacon arithmetic, Brier scoring, index aggregation, the seal and index APIs.</span></div>
-            <div className="st done"><b>Live</b><span>Settlement — calls scored over the 24h after reveal against public price prints, track records, and the leaderboard. Anyone can recompute it.</span></div>
-            <div className="st done"><b>Compiled</b><span>GenzaiSeal.sol — commit storage, streaks, weight hook. 2,297 bytes, no warnings.</span></div>
+            <div className="st done"><b>Live</b><span>Settlement. Calls scored over the 24h after reveal against public price prints, track records, and the leaderboard. Anyone can recompute it.</span></div>
+            <div className="st done"><b>Compiled</b><span>GenzaiSeal.sol: commit storage, streaks, weight hook. 2,297 bytes, no warnings.</span></div>
             <div className="st todo"><b>Next</b><span>Contract deployment to Base, moving seal storage onchain, and the staking weight source.</span></div>
           </div>
           <p className="lede small">
