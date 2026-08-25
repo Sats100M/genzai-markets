@@ -1,0 +1,687 @@
+/*
+ * Graphics layer — paper, the seal mark, motion.
+ *
+ * Additive over globals.css + site.css, inside the same two-accent language
+ * (朱 vermillion, 藍 indigo, on 墨 ink). Three ideas:
+ *
+ *   1. 紙 (kami) — the ground is paper, not a void. Grain, fibre and a vignette
+ *      so the black reads as sumi soaked into stock rather than #000 nothing.
+ *   2. 印 (in) — the hanko is the product, so it is drawn like one: displaced
+ *      through fractal noise so its edge bleeds, and it carries live data.
+ *   3. 間 (ma) — motion arrives on the beat of the section rule, never
+ *      decoratively, and all of it collapses under prefers-reduced-motion.
+ */
+
+/* ─────────── 紙 · the paper ─────────── */
+
+.texture { position: fixed; inset: 0; pointer-events: none; z-index: 3; }
+
+/* Paper grain. Still — an animated flicker reads as a filter over the page
+   rather than as the stock it is printed on. */
+.texture::before {
+  content: ''; position: absolute; inset: -60%;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='260' height='260' filter='url(%23n)' opacity='0.62'/></svg>");
+  opacity: 0.04;
+}
+
+/* Vignette — holds the eye on the measure and lets the rail fall away. */
+.texture::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(128% 84% at 50% 34%, transparent 42%, rgba(0,0,0,0.32) 78%, rgba(0,0,0,0.6) 100%);
+}
+
+/* Washi fibre — long, near-invisible threads in the stock. */
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: repeating-linear-gradient(
+    94deg,
+    transparent 0 3px,
+    rgba(236,231,220,0.009) 3px 4px,
+    transparent 4px 13px
+  );
+  opacity: 0.4;
+}
+
+/* ─────────── 印 · the seal mark ─────────── */
+
+.hero { padding-top: 44px; }
+.mark-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 30px; }
+.seal-mark { display: block; overflow: visible; }
+
+/* The mark is static by design — see the note on SealMark. Its geometry is set
+   inline from live epoch progress and simply redraws each second. */
+
+.mark-legend {
+  margin-top: 24px; font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.32em; text-transform: uppercase; color: var(--kinari-4);
+}
+.mark-legend b { color: var(--shu); font-weight: 400; }
+
+/* ─────────── the meridian ─────────── */
+/* The day as a line: 00:00 to 00:00, with now standing somewhere on it. The
+   countdown says how long is left; this says where you are. */
+
+.meridian { margin: 30px auto 0; max-width: 400px; }
+.mrd-line { position: relative; height: 1px; background: var(--rule-2); }
+.mrd-fill {
+  position: absolute; left: 0; top: 0; height: 1px;
+  background: linear-gradient(90deg, rgba(217,72,58,0.12), var(--shu));
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mrd-now {
+  position: absolute; top: 50%; width: 5px; height: 5px;
+  background: var(--shu); border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 3px var(--sumi), 0 0 12px rgba(217,72,58,0.7);
+  transition: left 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mrd-tick {
+  position: absolute; top: -3px; width: 1px; height: 7px;
+  background: var(--rule-2); transform: translateX(-50%);
+}
+.mrd-scale {
+  display: flex; justify-content: space-between; margin-top: 12px;
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.2em;
+  color: var(--kinari-4);
+}
+.mrd-scale b { color: var(--shu); font-weight: 400; }
+
+/* ─────────── 動 · motion ─────────── */
+
+/* Gated on .rv-ready, which only script can add — so the hidden state cannot
+   outlive the code that undoes it. No JS, no observer: everything renders. */
+
+.rv-ready .rv {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--rv-delay, 0ms);
+  will-change: opacity, transform;
+}
+.rv-ready .rv.in { opacity: 1; transform: none; }
+
+/* The kanji numerals stamp rather than slide. */
+.rv-ready .rv .sn { transition: opacity 0.7s ease 0.2s, transform 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) 0.2s; }
+.rv-ready .rv:not(.in) .sn { opacity: 0; transform: scale(0.86) rotate(-6deg); }
+
+/* ─────────── 証 · the proof block ─────────── */
+/* The credibility shot of the page, so it reads as a readout rather than a
+   code fence. The OPEN line is the moment and is lit like one. */
+
+.proof {
+  margin: 34px 0 24px; position: relative; overflow: hidden;
+  border: 1px solid var(--rule);
+  background: linear-gradient(180deg, rgba(236,231,220,0.018), transparent 34%), var(--sumi-2);
+}
+.proof::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+  background: linear-gradient(180deg, var(--shu-deep), var(--shu) 62%, var(--shu-bright));
+}
+.proof-head {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 15px 20px; border-bottom: 1px solid var(--rule);
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.24em; text-transform: uppercase; color: var(--kinari-4);
+}
+.proof-head .dot {
+  width: 5px; height: 5px; border-radius: 50%; background: var(--shu);
+  flex: none;
+}
+.proof-head .pass { margin-left: auto; color: var(--ai); letter-spacing: 0.22em; }
+
+.proof-body { padding: 20px 20px 22px; overflow-x: auto; }
+.pl {
+  display: flex; gap: 20px; align-items: baseline;
+  font-family: var(--mono); font-size: 11px; line-height: 2.1;
+  color: var(--kinari-3);
+}
+.pl .t { color: var(--kinari-4); min-width: 54px; letter-spacing: 0.04em; }
+.pl .v { color: var(--kinari-3); letter-spacing: 0.14em; }
+.pl.meta { color: var(--kinari-4); font-size: 10.5px; letter-spacing: 0.03em; display: block; }
+.pl.meta b { color: var(--kinari-2); font-weight: 400; }
+.pl.gap { height: 14px; }
+.pl.open .t { color: var(--shu); }
+.pl.open .v {
+  color: var(--shu-bright); font-weight: 500; letter-spacing: 0.3em;
+  text-shadow: 0 0 16px rgba(239,90,72,0.35);
+}
+.proof-foot {
+  padding: 16px 20px; border-top: 1px solid var(--rule);
+  font-family: var(--mono); font-size: 10px; line-height: 1.95;
+  color: var(--kinari-4); letter-spacing: 0.04em;
+}
+.proof-foot b { color: var(--ai); font-weight: 400; letter-spacing: 0.16em; }
+
+/* ─────────── bars ─────────── */
+/* Two populations meeting at a seam, not a progress bar. The seam is the
+   number that matters, so the seam gets the marker. */
+
+.bar {
+  height: 3px; position: relative; overflow: visible;
+  background: linear-gradient(90deg, var(--shu-deep), var(--shu));
+}
+.bar i {
+  display: block; height: 100%; position: relative;
+  background: linear-gradient(90deg, var(--ai), rgba(95,146,196,0.74));
+  box-shadow: 0 0 14px rgba(95,146,196,0.26);
+}
+.bar i::after {
+  content: ''; position: absolute; right: -1px; top: -4px;
+  width: 1px; height: 11px; background: var(--kinari);
+  box-shadow: 0 0 8px rgba(236,231,220,0.55);
+}
+
+/* ─────────── split cards ─────────── */
+
+.split-card { position: relative; }
+.split-card.good {
+  background: radial-gradient(120% 100% at 0% 0%, rgba(217,72,58,0.05), transparent 62%), var(--sumi);
+}
+.split-card.good::before {
+  content: ''; position: absolute; left: 0; top: 0; width: 26px; height: 1px;
+  background: var(--shu);
+}
+
+/* ─────────── the hanko, stamped ─────────── */
+/* Displaced through noise so the vermillion edge bleeds into the stock the way
+   an inked stone does. The rotation is the hand, not the design. */
+
+.hanko { position: relative; filter: url(#ink-bleed); }
+.hanko.small { filter: url(#ink-bleed-fine); }
+.hanko::after {
+  content: ''; position: absolute; inset: -18px; pointer-events: none;
+  background: radial-gradient(circle, rgba(217,72,58,0.1), transparent 68%);
+}
+.nb-seal { filter: url(#ink-bleed-fine); transition: transform 0.24s ease; }
+.nav-brand:hover .nb-seal {
+  transform: rotate(-5deg) scale(1.08);
+  transition: transform 0.24s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+/* ─────────── the rail ─────────── */
+
+.rail .mark { opacity: 0.8; }
+
+/* ─────────── the stamp ─────────── */
+/* Pressing it is the whole product, so it presses — and does nothing else. */
+
+.cta { transition: background 0.16s, transform 0.09s; }
+.cta:active { transform: scale(0.988); }
+
+/* ─────────── the digits ─────────── */
+
+.digits { position: relative; text-shadow: 0 0 42px rgba(236,231,220,0.1); }
+/* The seconds column is the only part that moves, so it is the only part lit. */
+.digits .sec { color: var(--shu); }
+/* At 74px a mono colon reads as two loose dots, so it is set back down to
+   punctuation weight and nudged onto the optical centre of the digits. */
+.digits .colon {
+  color: var(--kinari-4); font-size: 0.66em;
+  vertical-align: 0.1em; padding: 0 0.06em;
+  animation: tick 1s steps(1) infinite;
+}
+@keyframes tick { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.34; } }
+
+/* ─────────── reduced motion ─────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .digits .colon { animation: none; }
+  .rv-ready .rv { opacity: 1; transform: none; transition: none; }
+  .rv-ready .rv:not(.in) .sn { opacity: 1; transform: none; }
+  .mrd-fill, .mrd-now { transition: none; }
+}
+
+@media (max-width: 520px) {
+  .meridian { max-width: 100%; }
+  /* The viewBox does the work; the mark just needs to stop being 220px wide. */
+  .seal-mark { width: min(220px, 58vw); height: auto; }
+  .mark-legend { letter-spacing: 0.24em; }
+  .mrd-scale { font-size: 8px; letter-spacing: 0.12em; }
+  .proof-body, .proof-head, .proof-foot { padding-left: 16px; padding-right: 16px; }
+  .pl { gap: 14px; }
+}
+
+/* ─────────── the asset picker ─────────── */
+/* Set in the page's own faces rather than the OS menu font a <select> forces.
+   Hairlines and a single vermillion accent, same as everything else. */
+
+.apk { position: relative; flex: 1; min-width: 0; }
+
+.apk-trigger {
+  width: 100%; display: flex; align-items: baseline; gap: 12px;
+  background: transparent; border: 1px solid var(--rule);
+  padding: 13px 15px; cursor: pointer; text-align: left;
+  color: var(--kinari); border-radius: 0;
+  transition: border-color 0.16s;
+}
+.apk-trigger:hover { border-color: var(--rule-2); }
+.apk-trigger.open, .apk-trigger:focus-visible { border-color: var(--shu); outline: none; }
+
+.apk-sym {
+  font-family: var(--display); font-size: 18px; font-weight: 500;
+  letter-spacing: 0.06em; flex: none;
+}
+.apk-name {
+  font-family: var(--mono); font-size: 10px; color: var(--kinari-4);
+  letter-spacing: 0.08em; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; min-width: 0;
+}
+
+/* A drawn caret, so it matches the hairlines instead of a glyph's own weight. */
+.apk-caret {
+  margin-left: auto; flex: none; width: 7px; height: 7px;
+  border-right: 1px solid var(--shu); border-bottom: 1px solid var(--shu);
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.18s ease;
+}
+.apk-trigger.open .apk-caret { transform: translateY(0) rotate(-135deg); }
+
+.apk-panel {
+  position: absolute; z-index: 40; top: calc(100% - 1px); left: 0; right: 0;
+  border: 1px solid var(--shu); background: var(--sumi-2);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.apk-search {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 15px; border-bottom: 1px solid var(--rule);
+}
+.apk-search input {
+  flex: 1; min-width: 0; background: transparent; border: 0; outline: none;
+  color: var(--kinari); font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.1em; padding: 0;
+}
+.apk-search input::placeholder { color: var(--kinari-4); letter-spacing: 0.22em; }
+.apk-count {
+  font-family: var(--mono); font-size: 9px; color: var(--kinari-4);
+  letter-spacing: 0.16em; flex: none;
+}
+
+.apk-list { max-height: 302px; overflow-y: auto; overscroll-behavior: contain; }
+.apk-list::-webkit-scrollbar { width: 2px; }
+.apk-list::-webkit-scrollbar-thumb { background: var(--rule-2); }
+
+.apk-group-label {
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--kinari-4);
+  padding: 14px 15px 8px; border-bottom: 1px solid var(--rule);
+}
+.apk-group + .apk-group .apk-group-label { margin-top: 4px; }
+
+.apk-opt {
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 9px 15px; cursor: pointer;
+  border-left: 2px solid transparent;
+}
+.apk-opt.act { background: var(--shu-wash); border-left-color: var(--shu); }
+.apk-opt-sym {
+  font-family: var(--display); font-size: 14px; font-weight: 500;
+  letter-spacing: 0.06em; color: var(--kinari); flex: none;
+}
+.apk-opt-name {
+  font-family: var(--mono); font-size: 9.5px; color: var(--kinari-4);
+  letter-spacing: 0.06em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.apk-opt.sel .apk-opt-sym { color: var(--shu); }
+.apk-opt.sel .apk-opt-name { color: var(--kinari-3); }
+
+.apk-none {
+  padding: 26px 15px; text-align: center;
+  font-family: var(--mono); font-size: 10.5px;
+  letter-spacing: 0.18em; color: var(--kinari-4);
+}
+
+@media (max-width: 520px) {
+  .apk-name { display: none; }
+}
+
+/* ─────────── live numbers ─────────── */
+/* Set large because they are the argument. Every one comes from /api/stats and
+   is reported at whatever it actually is — nothing here is floored to a
+   flattering value, which would be the exact dishonesty the page is about. */
+
+.lstats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  margin: 42px 0 4px;
+}
+.lstat { padding: 26px 10px; text-align: center; }
+.lstat + .lstat { border-left: 1px solid var(--rule); }
+.lstat-v {
+  font-family: var(--mono); font-size: clamp(20px, 3.4vw, 27px); font-weight: 300;
+  font-variant-numeric: tabular-nums; line-height: 1; color: var(--kinari);
+}
+.lstat-l {
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--kinari-4); margin-top: 12px;
+}
+
+.pv-src {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.24em;
+  text-transform: uppercase; color: var(--shu); margin: 30px 0 2px;
+}
+.pv-wait {
+  margin: 30px 0 18px; padding: 26px 22px; border: 1px solid var(--rule);
+  font-family: var(--mono); font-size: 11px; line-height: 1.9;
+  color: var(--kinari-4); letter-spacing: 0.03em;
+}
+
+/* ─────────── the code block ─────────── */
+/* The agent section's real content. Given the same weight as the proof readout
+   because for that reader it is the same kind of evidence. */
+
+.code {
+  margin: 30px 0 26px; border: 1px solid var(--rule);
+  background: var(--sumi-2); overflow: hidden;
+}
+.code-head {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 13px 18px; border-bottom: 1px solid var(--rule);
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.24em; text-transform: uppercase; color: var(--kinari-4);
+}
+.code-tag { margin-left: auto; color: var(--shu); letter-spacing: 0.2em; }
+.code pre {
+  margin: 0; padding: 20px 18px; overflow-x: auto;
+  font-family: var(--mono); font-size: 11.5px; line-height: 1.95;
+  color: var(--kinari-2); white-space: pre;
+}
+
+.surfaces {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--rule); margin-bottom: 24px;
+}
+.surface {
+  background: var(--sumi); padding: 18px 16px;
+  display: flex; flex-direction: column; gap: 9px;
+}
+.surface b {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.12em; color: var(--shu);
+}
+.surface span { font-size: 11px; line-height: 1.65; color: var(--kinari-4); }
+
+/* ─────────── receipts ─────────── */
+/* Density is the point. Eight concrete things beats one adjective. */
+
+.receipts {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; background: var(--rule);
+  margin-top: 32px; border: 1px solid var(--rule);
+}
+.rc {
+  background: var(--sumi); padding: 20px 18px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.rc b {
+  font-family: var(--display); font-size: 15px; font-weight: 500;
+  letter-spacing: 0.03em; color: var(--kinari);
+  display: flex; align-items: baseline; gap: 10px;
+}
+.rc b::before {
+  content: ''; width: 6px; height: 6px; flex: none;
+  background: var(--shu); transform: translateY(-2px);
+}
+.rc span { font-size: 12px; line-height: 1.75; color: var(--kinari-3); }
+
+@media (max-width: 680px) {
+  .lstats { grid-template-columns: 1fr 1fr; }
+  .lstat:nth-child(3) { border-left: 0; }
+  .lstat:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .surfaces { grid-template-columns: 1fr 1fr; }
+  .receipts { grid-template-columns: 1fr; }
+}
+
+/* ─────────── the statement ─────────── */
+/* Full bleed and one idea. Everything factual moved below the fold on purpose:
+   the hero's only job is to land the claim and start the clock. */
+
+.hero-full {
+  min-height: calc(100vh - 92px);
+  min-height: calc(100svh - 92px);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; position: relative;
+  padding: 56px 24px 88px;
+}
+
+.hero-full .seal-mark { width: min(184px, 42vw); height: auto; }
+
+.statement {
+  font-family: var(--display);
+  font-size: clamp(40px, 8.4vw, 88px);
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  font-weight: 500;
+  margin: 40px 0 0;
+  max-width: 15ch;
+}
+.statement em { font-style: normal; color: var(--shu); }
+
+.hero-clock { margin: 46px 0 40px; }
+.hero-clock-cap {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.36em; text-transform: uppercase;
+  color: var(--kinari-4); margin-bottom: 16px;
+}
+.hero-clock .digits { font-size: clamp(30px, 6.4vw, 46px); }
+
+/* A hairline that says there is more, without an arrow doing a dance. */
+.scroll-cue {
+  position: absolute; bottom: 40px; left: 50%;
+  width: 1px; height: 42px;
+  background: linear-gradient(180deg, transparent, var(--rule-2) 40%, var(--shu));
+  transform: translateX(-50%);
+}
+
+/* ─────────── the ticker ─────────── */
+/* Live state on arrival. This is the line that stops the page reading as a
+   brochure — you land on the instrument, not on prose about the instrument. */
+
+.ticker {
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  background: var(--sumi-2);
+  overflow-x: auto; overscroll-behavior-x: contain;
+}
+.ticker::-webkit-scrollbar { height: 0; }
+.ticker-in {
+  display: flex; align-items: center; gap: 0;
+  max-width: 1120px; margin: 0 auto; padding: 0 20px;
+  white-space: nowrap;
+}
+.tk-live {
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.26em;
+  text-transform: uppercase; color: var(--shu);
+  padding: 13px 18px 13px 0; flex: none;
+  display: flex; align-items: center; gap: 8px;
+}
+.tk-live::before {
+  content: ''; width: 5px; height: 5px; background: var(--shu); flex: none;
+}
+.tk {
+  display: flex; align-items: baseline; gap: 9px;
+  padding: 13px 18px; border-left: 1px solid var(--rule); flex: none;
+}
+.tk-l {
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--kinari-4);
+}
+.tk-v {
+  font-family: var(--mono); font-size: 12px; font-weight: 400;
+  font-variant-numeric: tabular-nums; color: var(--kinari);
+  letter-spacing: 0.03em;
+}
+.tk:nth-child(3) .tk-v { color: var(--shu); }
+
+/* ─────────── density ─────────── */
+/* The sections were all one shape with a lot of air between them, which read as
+   a long document rather than a designed page. Tighter, and the measure pulled
+   in so the eye has less distance to travel per line. */
+
+.block { padding: 54px 0; }
+.block h3 { margin-bottom: 18px; line-height: 1.4; }
+.lede { line-height: 1.85; margin-bottom: 14px; }
+.kicker { margin-bottom: 18px; }
+.steps { gap: 24px; }
+.step p { line-height: 1.8; }
+.tail { padding: 68px 0 26px; }
+
+@media (max-width: 680px) {
+  .hero-full { min-height: calc(100svh - 78px); padding: 40px 20px 76px; }
+  .statement { font-size: clamp(34px, 11vw, 52px); max-width: 12ch; }
+  .hero-clock { margin: 34px 0 32px; }
+  .ticker-in { padding: 0 14px; }
+  .tk { padding: 12px 14px; }
+}
+
+/* ─────────── hero sub ─────────── */
+.hero-sub {
+  margin: 26px auto 0; max-width: 40ch;
+  color: var(--kinari-3); font-size: 14px; line-height: 1.9;
+}
+
+/* ─────────── the equities ─────────── */
+/* Four tickers as stamps. Same square language as the hanko, because a share
+   held in custody against a token is the same idea: a seal over a claim. */
+
+.eq {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule); margin: 30px 0 22px;
+}
+.eq-card {
+  background: var(--sumi); padding: 20px 16px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.eq-card b {
+  font-family: var(--display); font-size: 19px; font-weight: 500;
+  letter-spacing: 0.06em; color: var(--kinari);
+}
+.eq-card span { font-size: 11.5px; color: var(--kinari-3); }
+.eq-card i {
+  font-style: normal; font-family: var(--mono); font-size: 8.5px;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--shu);
+  margin-top: 4px;
+}
+
+@media (max-width: 680px) {
+  .eq { grid-template-columns: 1fr 1fr; }
+}
+
+/* ─────────── the two outputs ─────────── */
+/* Given real surfaces rather than hairlines. The page kept reading as an essay
+   because nothing on it was ever a *thing* — every section was prose between
+   two rules. These are objects. */
+
+.products {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 30px;
+}
+.product {
+  background: var(--surface); border: 1px solid var(--rule);
+  padding: 26px 24px 0; display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
+}
+.product::before {
+  content: ''; position: absolute; left: 0; top: 0; width: 44px; height: 2px;
+  background: var(--shu);
+}
+.p-num {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.3em;
+  color: var(--shu); margin-bottom: 18px;
+}
+.product h4 {
+  font-family: var(--display); font-size: 19px; font-weight: 500;
+  line-height: 1.4; letter-spacing: 0.01em; margin: 0 0 14px; color: var(--kinari);
+}
+.product p {
+  font-size: 13.5px; line-height: 1.85; color: var(--kinari-3);
+  margin: 0 0 24px; flex: 1;
+}
+.p-foot {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin: 0 -24px; padding: 15px 24px;
+  border-top: 1px solid var(--rule); background: var(--surface-2);
+}
+.p-foot code {
+  font-family: var(--mono); font-size: 10.5px; color: var(--kinari-2);
+  letter-spacing: 0.02em; border: 0; padding: 0;
+}
+.p-foot span {
+  margin-left: auto; font-family: var(--mono); font-size: 8.5px;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--kinari-4);
+}
+
+/* ─────────── hero actions ─────────── */
+
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.cta.ghost {
+  background: transparent; border: 1px solid var(--rule-2); color: var(--kinari-2);
+}
+.cta.ghost:hover { background: rgba(240,236,227,0.05); border-color: var(--kinari-4); color: var(--kinari); }
+
+/* ─────────── surfaces everywhere ─────────── */
+/* Same move applied to the blocks that were already grids: give them a ground
+   so they read as panels rather than as gaps between hairlines. */
+
+.eq-card, .surface, .rc, .split-card { background: var(--surface); }
+.code, .proof { background: var(--surface); }
+.code-head, .proof-head, .proof-foot { background: var(--surface-2); }
+
+/* Headings carry more weight now that the body text does too. */
+.block h3 {
+  font-size: clamp(23px, 4.4vw, 31px);
+  color: var(--kinari); letter-spacing: -0.004em;
+}
+.lede { color: var(--kinari-3); font-size: 14.5px; }
+.lede.small { font-size: 12.5px; color: var(--kinari-4); }
+.kicker { color: var(--shu); }
+
+@media (max-width: 680px) {
+  .products { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; width: 100%; max-width: 320px; }
+  .hero-actions .cta { text-align: center; }
+}
+
+/* ─────────── ecosystem ─────────── */
+/* Full-bleed band directly under the ticker. A row of named relationships,
+   each carrying its own kind, so "partner" and "infrastructure" stay visibly
+   different things rather than blurring into one logo wall. */
+
+.eco {
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface);
+}
+.eco-in { max-width: 1120px; margin: 0 auto; padding: 26px 20px 30px; }
+.eco-cap {
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--kinari-4); margin-bottom: 18px;
+}
+.eco-grid {
+  display: grid; grid-template-columns: repeat(6, 1fr);
+  gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule);
+}
+.eco-card {
+  background: var(--surface); padding: 18px 16px;
+  display: flex; flex-direction: column; gap: 7px;
+  transition: background 0.16s;
+}
+.eco-card:hover { background: var(--surface-2); }
+.eco-card b {
+  font-family: var(--display); font-size: 16px; font-weight: 500;
+  letter-spacing: 0.02em; color: var(--kinari);
+}
+.eco-card i {
+  font-style: normal; font-family: var(--mono); font-size: 7.5px;
+  letter-spacing: 0.24em; text-transform: uppercase; color: var(--kinari-4);
+}
+.eco-card.partner i { color: var(--shu); }
+.eco-card.ecosystem i { color: var(--ai); }
+.eco-card span {
+  font-family: var(--mono); font-size: 9.5px; line-height: 1.6;
+  color: var(--kinari-3); letter-spacing: 0.01em;
+}
+
+@media (max-width: 900px) { .eco-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .eco-grid { grid-template-columns: repeat(2, 1fr); } }

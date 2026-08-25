@@ -1,0 +1,9 @@
+node_modules
+.next
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+
+# Runtime seal + settlement store. Staging state, not source —
+# and it contains real sealer addresses.
+.data

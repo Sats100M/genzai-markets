@@ -1,0 +1,239 @@
+/*
+ * 現在 — sumi ink, vermillion, unbleached paper.
+ *
+ * Palette is 墨 (sumi, ink black) ground with 朱 (shu, vermillion) as the single
+ * accent, 生成り (kinari, unbleached cream) for text, and 藍 (ai, indigo) opposite
+ * the vermillion for direction. Black lacquer and vermillion is the negoro
+ * pairing; indigo and vermillion is the woodblock one. Two accents, no more.
+ *
+ * The vermillion is not decorative: a hanko is a seal, and sealing is the product.
+ */
+
+:root {
+  --sumi: #0a0a0c;
+  --sumi-2: #101013;
+  --sumi-3: #17171c;
+  --sumi-4: #1f1f26;
+  --surface: #121216;
+  --surface-2: #17171d;
+
+  --shu: #d9483a;
+  --shu-bright: #ef5a48;
+  --shu-deep: #96291f;
+  --shu-wash: rgba(217, 72, 58, 0.10);
+
+  --ai: #5f92c4;
+  --ai-wash: rgba(95, 146, 196, 0.11);
+
+  --kinari: #f0ece3;
+  --kinari-2: #bdb6a8;
+  --kinari-3: #948c7e;
+  --kinari-4: #6a6459;
+
+  --rule: rgba(240, 236, 227, 0.13);
+  --rule-2: rgba(240, 236, 227, 0.24);
+
+  --display: 'Shippori Mincho', 'Noto Serif JP', Georgia, serif;
+  --sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--sumi);
+  color: var(--kinari);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  background-image:
+    radial-gradient(1100px 560px at 50% -20%, rgba(217,72,58,0.055), transparent 66%),
+    radial-gradient(760px 420px at 88% 108%, rgba(95,146,196,0.04), transparent 72%);
+}
+
+::selection { background: var(--shu); color: var(--kinari); }
+
+.wrap { max-width: 660px; margin: 0 auto; padding: 34px 24px 96px; }
+
+/* ─────────── the clock ─────────── */
+.clock { text-align: center; margin: 8px 0 34px; }
+.clock .cap {
+  color: var(--kinari-3); font-family: var(--mono);
+  font-size: 9.5px; letter-spacing: 0.36em; text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.digits {
+  font-family: var(--mono); font-weight: 300;
+  font-size: clamp(44px, 13vw, 74px);
+  letter-spacing: 0.01em; line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--kinari);
+}
+.clock .beacon {
+  color: var(--kinari-4); font-family: var(--mono);
+  font-size: 10px; margin-top: 20px; letter-spacing: 0.06em;
+}
+.clock .beacon b { color: var(--kinari-3); font-weight: 400; }
+
+/* ─────────── tension ─────────── */
+.tension {
+  display: flex; margin-bottom: 40px;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.tension > div { flex: 1; padding: 20px 8px; text-align: center; }
+.tension > div + div { border-left: 1px solid var(--rule); }
+.tension .n {
+  font-family: var(--mono); font-size: 24px; font-weight: 300;
+  font-variant-numeric: tabular-nums; line-height: 1; color: var(--kinari);
+}
+.tension .n.g {
+  color: var(--shu); font-family: var(--display);
+  font-size: 19px; font-weight: 500; letter-spacing: 0.06em;
+}
+.tension .l {
+  color: var(--kinari-4); font-family: var(--mono);
+  font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 11px;
+}
+
+/* ─────────── composer ─────────── */
+.panel { border: 1px solid var(--rule); padding: 26px 24px; }
+.panel-cap {
+  color: var(--kinari-4); font-family: var(--mono);
+  font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase;
+  padding-bottom: 18px; margin-bottom: 24px; border-bottom: 1px solid var(--rule);
+}
+
+.call { display: flex; gap: 10px; margin-bottom: 28px; }
+.sel {
+  flex: 1; background: transparent; border: 1px solid var(--rule);
+  color: var(--kinari); font-family: var(--display);
+  font-size: 18px; font-weight: 500; letter-spacing: 0.06em;
+  padding: 13px 15px; outline: none; cursor: pointer; appearance: none;
+  border-radius: 0;
+}
+.sel:focus { border-color: var(--rule-2); }
+.sel option { background: var(--sumi-2); font-family: var(--sans); }
+
+.seg { display: flex; }
+.seg button {
+  background: transparent; border: 1px solid var(--rule);
+  color: var(--kinari-4); font-family: var(--mono);
+  font-size: 10px; font-weight: 500; letter-spacing: 0.22em;
+  padding: 0 20px; cursor: pointer; transition: all 0.16s;
+}
+.seg button + button { border-left: 0; }
+.seg button:hover { color: var(--kinari-2); }
+.seg button.on { background: var(--ai-wash); border-color: rgba(95,146,196,0.4); color: var(--ai); }
+.seg button.on.sh { background: var(--shu-wash); border-color: rgba(217,72,58,0.42); color: var(--shu-bright); }
+
+.dial { margin-bottom: 26px; }
+.dial-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 13px; }
+.dial-head span { color: var(--kinari-3); font-size: 12px; letter-spacing: 0.02em; }
+.dial-head b {
+  font-family: var(--mono); font-size: 18px; font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+.dial-head b.up { color: var(--ai); }
+.dial-head b.dn { color: var(--shu-bright); }
+.dial-note { color: var(--kinari-4); font-size: 10.5px; line-height: 1.7; margin-top: 12px; }
+
+input[type=range] {
+  width: 100%; height: 1px; appearance: none;
+  background: var(--rule-2); outline: none; cursor: pointer;
+}
+input[type=range]::-webkit-slider-thumb {
+  appearance: none; width: 13px; height: 13px; border-radius: 50%;
+  background: var(--shu); cursor: pointer;
+  box-shadow: 0 0 0 4px var(--sumi), 0 0 14px rgba(217,72,58,0.5);
+}
+input[type=range]::-moz-range-thumb {
+  width: 13px; height: 13px; border-radius: 50%; border: 0;
+  background: var(--shu); cursor: pointer;
+  box-shadow: 0 0 0 4px var(--sumi), 0 0 14px rgba(217,72,58,0.5);
+}
+
+.why {
+  width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--rule);
+  color: var(--kinari); font-family: var(--sans); font-size: 14px;
+  padding: 11px 2px; outline: none; margin-bottom: 30px; border-radius: 0;
+}
+.why:focus { border-bottom-color: var(--shu); }
+.why::placeholder { color: var(--kinari-4); }
+
+/* the stamp */
+.big-btn {
+  width: 100%; border: 0; cursor: pointer;
+  font-family: var(--mono); font-size: 12px; font-weight: 500;
+  letter-spacing: 0.42em; padding: 19px 0 19px 0.42em;
+  background: var(--shu); color: var(--kinari);
+  transition: background 0.16s, transform 0.09s;
+}
+.big-btn:hover:not(:disabled) { background: var(--shu-bright); }
+.big-btn:active:not(:disabled) { transform: scale(0.988); }
+.big-btn:disabled { opacity: 0.4; cursor: default; letter-spacing: 0.12em; }
+.big-btn.ghost {
+  background: transparent; border: 1px solid var(--rule-2);
+  color: var(--kinari); letter-spacing: 0.14em;
+}
+.big-btn.ghost:hover { background: rgba(236,231,220,0.035); border-color: var(--kinari-4); }
+.under {
+  color: var(--kinari-4); font-size: 10.5px; text-align: center;
+  margin-top: 16px; line-height: 1.7;
+}
+
+/* ─────────── sealed · the hanko ─────────── */
+.vault { text-align: center; padding: 46px 24px; border: 1px solid var(--rule); }
+.hanko {
+  width: 78px; height: 78px; margin: 0 auto 26px;
+  border: 3px solid var(--shu); color: var(--shu);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-size: 27px; font-weight: 700;
+  letter-spacing: 0.04em; transform: rotate(-5deg);
+  box-shadow: 0 0 44px rgba(217,72,58,0.24);
+}
+.vault h3 {
+  margin: 0 0 14px; font-size: 22px; font-weight: 500;
+  font-family: var(--display); letter-spacing: 0.01em;
+}
+.vault p { color: var(--kinari-3); font-size: 13px; line-height: 1.85; margin: 0 auto; max-width: 380px; }
+.vault .hash {
+  font-family: var(--mono); font-size: 9.5px; color: var(--kinari-4);
+  margin-top: 24px; letter-spacing: 0.08em;
+}
+
+/* ─────────── index rows ─────────── */
+.row { padding: 22px 0; border-bottom: 1px solid var(--rule); }
+.row-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.row-top b {
+  font-family: var(--display); font-size: 19px; font-weight: 500; letter-spacing: 0.08em;
+}
+.row-top .pct { font-family: var(--mono); font-size: 12px; font-weight: 300; color: var(--kinari-2); }
+.bar { height: 2px; background: var(--shu); display: flex; }
+.bar i { display: block; background: var(--ai); height: 100%; }
+.row-meta {
+  display: flex; flex-wrap: wrap; gap: 18px;
+  color: var(--kinari-4); font-family: var(--mono); font-size: 10px;
+  margin-top: 13px; letter-spacing: 0.04em;
+}
+.row-meta b { color: var(--kinari-2); font-weight: 400; }
+
+.alert { color: var(--shu-bright); font-size: 12.5px; padding: 16px 0; line-height: 1.7; }
+
+/* ─────────── footer ─────────── */
+footer {
+  margin-top: 66px; padding-top: 26px; border-top: 1px solid var(--rule);
+  color: var(--kinari-4); font-size: 10.5px; line-height: 2;
+}
+footer b { color: var(--kinari-3); font-weight: 400; }
+
+@media (max-width: 520px) {
+  .call { flex-direction: column; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; }
+  .seg button { padding: 14px 0; }
+  .seg button + button { border-left: 1px solid var(--rule); }
+}
