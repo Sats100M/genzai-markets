@@ -1,0 +1,254 @@
+/*
+ * Loud.
+ *
+ * Every previous pass built restraint: 1px hairlines, muted greys, small
+ * letterspaced labels, serif headings, vermillion used as a thin accent. That
+ * is a quiet art project, and it structurally cannot read as a funded protocol
+ * however the words are arranged.
+ *
+ * This inverts all of it, on the same palette:
+ *
+ *   朱 becomes a colour field, not a hairline. Whole bands are red.
+ *   Borders go to 2-3px. Thick outline, the anime/streetwear convention.
+ *   Headlines are heavy geometric sans at display size, tight tracking.
+ *   The kanji becomes an oversized graphic instead of a 26px mark.
+ *   Grounds alternate black and red so the page has rhythm you can see from
+ *   across a room.
+ *
+ * Loaded last, so it wins over graphics.css and doc.css.
+ */
+
+/* ─────────── bands ─────────── */
+
+.band { position: relative; }
+.band-in { max-width: 1200px; margin: 0 auto; padding: 0 30px; }
+
+.band.ink { background: var(--sumi); }
+.band.red { background: var(--shu); color: var(--sumi); }
+.band.red ::selection { background: var(--sumi); color: var(--shu); }
+
+/* ─────────── nav ─────────── */
+
+.lbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--sumi); border-bottom: 3px solid var(--shu);
+}
+.lbar-in {
+  max-width: 1200px; margin: 0 auto; padding: 0 30px;
+  display: flex; align-items: center; gap: 28px; height: 62px;
+}
+.lbar-brand {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--kinari);
+}
+.lbar-mark {
+  width: 30px; height: 30px; background: var(--shu); color: var(--sumi);
+  display: grid; place-items: center;
+  font-family: var(--display); font-size: 16px; font-weight: 800;
+}
+.lbar-name {
+  font-family: var(--sans); font-weight: 800; font-size: 17px;
+  letter-spacing: 0.14em; color: var(--kinari);
+}
+.lbar-nav { display: flex; gap: 4px; margin-left: 8px; }
+.lbar-nav a {
+  padding: 8px 14px; text-decoration: none;
+  font-family: var(--sans); font-weight: 700; font-size: 12px;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--kinari-3);
+  border: 2px solid transparent; transition: all 0.14s;
+}
+.lbar-nav a:hover { color: var(--kinari); }
+.lbar-nav a.on { color: var(--sumi); background: var(--shu); border-color: var(--shu); }
+.lbar-live {
+  margin-left: auto; display: flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-weight: 500; font-size: 11px;
+  color: var(--kinari-3); letter-spacing: 0.06em;
+}
+.lbar-live b {
+  color: var(--kinari); font-variant-numeric: tabular-nums;
+  font-size: 14px; font-weight: 700; letter-spacing: 0.02em;
+}
+.pulse { width: 7px; height: 7px; background: var(--shu); border-radius: 50%; }
+
+/* ─────────── hero ─────────── */
+
+.lhero { position: relative; overflow: hidden; padding: 86px 0 96px; }
+
+/* The kanji as a graphic element, at the size it deserves. */
+.lhero-kanji {
+  position: absolute; right: -4%; top: 50%; transform: translateY(-50%);
+  font-family: var(--display); font-weight: 800;
+  font-size: min(46vw, 620px); line-height: 0.8;
+  color: var(--shu); opacity: 0.09; pointer-events: none; user-select: none;
+}
+
+.lhero-in { position: relative; max-width: 1200px; margin: 0 auto; padding: 0 30px; }
+
+.tagline {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: var(--shu); color: var(--sumi);
+  font-family: var(--sans); font-weight: 800; font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 8px 14px; margin-bottom: 26px;
+}
+
+.lhead {
+  font-family: var(--sans); font-weight: 1000;
+  font-size: clamp(46px, 9.4vw, 132px);
+  line-height: 0.9; letter-spacing: -0.042em;
+  margin: 0 0 26px; color: var(--kinari);
+  text-transform: uppercase; max-width: 13ch;
+}
+.lhead em { font-style: normal; color: var(--shu); }
+
+.lsub {
+  font-size: 17px; line-height: 1.6; color: var(--kinari-2);
+  max-width: 46ch; margin: 0 0 34px; font-weight: 400;
+}
+
+.lbtns { display: flex; gap: 12px; flex-wrap: wrap; }
+.lbtn {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: var(--sans); font-weight: 800; font-size: 13px;
+  letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+  padding: 16px 28px; border: 3px solid var(--shu);
+  background: var(--shu); color: var(--sumi);
+  transition: transform 0.1s, background 0.15s;
+}
+.lbtn:hover { background: var(--shu-bright); border-color: var(--shu-bright); }
+.lbtn:active { transform: translateY(2px); }
+.lbtn.ghost { background: transparent; color: var(--kinari); border-color: var(--kinari-4); }
+.lbtn.ghost:hover { border-color: var(--kinari); background: rgba(240,236,227,0.06); }
+.lbtn.dark { background: var(--sumi); border-color: var(--sumi); color: var(--kinari); }
+.lbtn.dark:hover { background: #000; border-color: #000; }
+
+/* ─────────── the red band ─────────── */
+
+.steps-red { display: grid; grid-template-columns: repeat(4, 1fr); }
+.step-red {
+  padding: 40px 26px 44px;
+  border-right: 2px solid rgba(10,10,12,0.22);
+}
+.step-red:last-child { border-right: 0; }
+.step-red .num {
+  font-family: var(--sans); font-weight: 1000; font-size: 46px;
+  line-height: 1; color: rgba(10,10,12,0.26); margin-bottom: 14px;
+}
+.step-red h3 {
+  font-family: var(--sans); font-weight: 800; font-size: 19px;
+  letter-spacing: -0.01em; margin: 0 0 10px; color: var(--sumi);
+  text-transform: uppercase;
+}
+.step-red p {
+  margin: 0; font-size: 14px; line-height: 1.55;
+  color: rgba(10,10,12,0.76); font-weight: 500;
+}
+
+/* ─────────── section heads ─────────── */
+
+.lsec { padding: 78px 0; }
+.lsec.tight { padding: 58px 0; }
+.lkick {
+  display: inline-block;
+  font-family: var(--sans); font-weight: 800; font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--shu); margin-bottom: 16px;
+  border-bottom: 3px solid var(--shu); padding-bottom: 5px;
+}
+.lh2 {
+  font-family: var(--sans); font-weight: 800;
+  font-size: clamp(28px, 4.4vw, 50px);
+  line-height: 1.02; letter-spacing: -0.028em;
+  margin: 0 0 20px; color: var(--kinari); max-width: 20ch;
+  text-transform: uppercase;
+}
+.lp { font-size: 15.5px; line-height: 1.68; color: var(--kinari-2); max-width: 62ch; margin: 0 0 16px; }
+.lp.dim { color: var(--kinari-3); font-size: 14px; }
+
+/* ─────────── cards ─────────── */
+
+.lgrid { display: grid; gap: 14px; margin-top: 30px; }
+.lgrid.g2 { grid-template-columns: 1fr 1fr; }
+.lgrid.g3 { grid-template-columns: repeat(3, 1fr); }
+.lgrid.g4 { grid-template-columns: repeat(4, 1fr); }
+
+.lcard {
+  border: 2px solid var(--rule-2); background: var(--surface);
+  padding: 24px 22px 26px; display: flex; flex-direction: column; gap: 12px;
+  transition: border-color 0.16s, transform 0.16s;
+}
+.lcard:hover { border-color: var(--shu); transform: translateY(-3px); }
+.lcard .tag {
+  align-self: flex-start;
+  font-family: var(--sans); font-weight: 800; font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  background: var(--shu); color: var(--sumi); padding: 5px 9px;
+}
+.lcard .tag.mute { background: var(--rule-2); color: var(--kinari); }
+.lcard .tag.blue { background: var(--ai); color: var(--sumi); }
+.lcard h4 {
+  font-family: var(--sans); font-weight: 800; font-size: 20px;
+  letter-spacing: -0.014em; line-height: 1.2; margin: 0; color: var(--kinari);
+}
+.lcard p { margin: 0; font-size: 13.5px; line-height: 1.62; color: var(--kinari-3); }
+.lcard .big {
+  font-family: var(--sans); font-weight: 1000; font-size: 40px;
+  line-height: 1; letter-spacing: -0.03em; color: var(--kinari);
+  font-variant-numeric: tabular-nums;
+}
+.lcard .cap {
+  font-family: var(--sans); font-weight: 700; font-size: 11px;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--kinari-4);
+}
+.lcard code {
+  font-family: var(--mono); font-size: 11px; color: var(--shu);
+  font-weight: 500; margin-top: auto; padding-top: 12px;
+  border-top: 2px solid var(--rule); display: block; letter-spacing: 0;
+}
+
+/* stat cards read as figures first */
+.lcard.stat { gap: 8px; padding: 22px; }
+
+/* ─────────── marquee strip ─────────── */
+/* A hard red rule of repeating text. Cheap, loud, and it separates bands. */
+
+.strip {
+  background: var(--shu); color: var(--sumi);
+  border-top: 3px solid var(--sumi); border-bottom: 3px solid var(--sumi);
+  overflow: hidden; white-space: nowrap;
+}
+.strip-in {
+  display: flex; gap: 34px; padding: 11px 0;
+  font-family: var(--sans); font-weight: 800; font-size: 12px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  animation: slide 34s linear infinite;
+}
+.strip-in span { flex: none; }
+@keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .strip-in { animation: none; } }
+
+/* ─────────── footer cta ─────────── */
+
+.lfoot { padding: 92px 0; text-align: center; }
+.lfoot .lhead { margin: 0 auto 28px; max-width: 16ch; }
+.lfoot .lbtns { justify-content: center; }
+
+/* ─────────── responsive ─────────── */
+
+@media (max-width: 960px) {
+  .lgrid.g4 { grid-template-columns: 1fr 1fr; }
+  .lgrid.g3 { grid-template-columns: 1fr 1fr; }
+  .steps-red { grid-template-columns: 1fr 1fr; }
+  .step-red:nth-child(2) { border-right: 0; }
+  .step-red:nth-child(-n+2) { border-bottom: 2px solid rgba(10,10,12,0.22); }
+}
+@media (max-width: 620px) {
+  .lbar-nav { display: none; }
+  .lhero { padding: 54px 0 62px; }
+  .lgrid.g2, .lgrid.g3, .lgrid.g4 { grid-template-columns: 1fr; }
+  .steps-red { grid-template-columns: 1fr; }
+  .step-red { border-right: 0; border-bottom: 2px solid rgba(10,10,12,0.22); }
+  .lbtns { flex-direction: column; }
+  .lbtn { justify-content: center; }
+  .band-in, .lbar-in, .lhero-in { padding: 0 18px; }
+}

@@ -3,6 +3,8 @@ import './globals.css'
 import './site.css'
 import './graphics.css'
 import './doc.css'
+import './loud.css'
+import './loud-pages.css'
 import { Texture } from './components/graphics.tsx'
 
 const TITLE = 'Genzai · scored calls on stocks and crypto'
@@ -38,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@200;300;400;500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800;9..40,1000&family=JetBrains+Mono:wght@300;400;500;700&display=swap"
         />
       </head>
       <body>

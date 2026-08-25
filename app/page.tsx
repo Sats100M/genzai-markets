@@ -3,39 +3,19 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Foot, useReveal } from './components/chrome.tsx'
-import { RevealScope, SealMark } from './components/graphics.tsx'
+import { RevealScope } from './components/graphics.tsx'
 import { LiveIndex, useStats } from './components/stats.tsx'
 import { RELATIONS } from './components/ecosystem.tsx'
 
 /**
- * The landing page, as a spec sheet.
+ * The landing page, loud.
  *
- * Every earlier pass rewrote the copy and kept the shape: a centred prose
- * column, nine sections of rule-kicker-heading-paragraph. That shape was the
- * thing that made it read the same however the words changed, so it is gone.
- *
- * Sections are numbered rows in a two-column reference layout. The left rail
- * says what a row is, the right side carries it, and content lives in bordered
- * cells rather than in paragraphs. Same palette, same faces.
+ * Earlier versions were built on restraint and could not read as anything but a
+ * quiet art project. This inverts the same palette: vermillion as a colour
+ * field instead of a hairline, 2-3px outlines, heavy sans at display size, and
+ * the kanji blown up into a graphic rather than kept as a 26px mark. Grounds
+ * alternate ink and red so the page has rhythm visible from across a room.
  */
-
-/** A numbered row. The rail is the table of contents, in place. */
-function Row({
-  n, title, sub, children,
-}: { n: string; title: string; sub?: string; children: React.ReactNode }) {
-  return (
-    <section className="row-doc rv">
-      <div className="rd-label">
-        <div className="rd-label-inner">
-          <span className="n">{n}</span>
-          <span className="t">{title}</span>
-          {sub && <span className="s">{sub}</span>}
-        </div>
-      </div>
-      <div className="rd-body">{children}</div>
-    </section>
-  )
-}
 
 function Bar({ label, epoch }: { label: string; epoch: number }) {
   const path = usePathname()
@@ -45,23 +25,20 @@ function Bar({ label, epoch }: { label: string; epoch: number }) {
     { href: '/token', label: 'Token' },
   ]
   return (
-    <div className="bar">
-      <div className="bar-in">
-        <Link href="/" className="bar-brand">
-          <span className="nb-seal">現</span>
-          <span className="nb-name">GENZAI</span>
+    <div className="lbar">
+      <div className="lbar-in">
+        <Link href="/" className="lbar-brand">
+          <span className="lbar-mark">現</span>
+          <span className="lbar-name">GENZAI</span>
         </Link>
-        <nav className="bar-nav">
-          {nav.map((n) => (
-            <Link key={n.href} href={n.href} className={path === n.href ? 'on' : ''}>
-              {n.label}
-            </Link>
+        <nav className="lbar-nav">
+          {nav.map((x) => (
+            <Link key={x.href} href={x.href} className={path === x.href ? 'on' : ''}>{x.label}</Link>
           ))}
         </nav>
-        <div className="bar-clock">
-          <span className="bar-dot" />
-          <span>epoch {epoch}</span>
-          <span>opens in</span>
+        <div className="lbar-live">
+          <span className="pulse" />
+          <span>EPOCH {epoch}</span>
           <b>{label}</b>
         </div>
       </div>
@@ -69,141 +46,157 @@ function Bar({ label, epoch }: { label: string; epoch: number }) {
   )
 }
 
+const STEPS = [
+  ['01', 'Call it', 'NVDA up 6%. 71% sure.'],
+  ['02', 'It locks', 'Encrypted on your device. Unreadable by anyone.'],
+  ['03', 'Midnight', 'Every call on the network opens at once.'],
+  ['04', 'Scored', 'Against the real price. Onto your record.'],
+]
+
+const MARQUEE = [
+  'LOCKED BEFORE THE MOVE',
+  'OPENED AT 00:00 UTC',
+  'SCORED AGAINST THE PRINT',
+  'NOBODY READS IT EARLY',
+  'NOBODY DELETES IT AFTER',
+]
+
 export default function Landing() {
-  const { progress, epoch, label } = useReveal()
+  const { epoch, label } = useReveal()
   const stats = useStats()
-  const n = (v: number | undefined, f = '..') => (v === undefined ? f : v.toLocaleString())
+  const n = (v?: number) => (v === undefined ? '..' : v.toLocaleString())
 
   return (
     <div className="page">
       <RevealScope />
       <Bar label={label} epoch={epoch} />
 
-      <div className="doc">
-        {/* ── statement ── */}
-        <section className="row-hero">
-          <div className="hero-rail">
-            <SealMark progress={progress} />
+      {/* ── hero ── */}
+      <section className="band ink lhero">
+        <div className="lhero-kanji" aria-hidden="true">封</div>
+        <div className="lhero-in">
+          <div className="tagline">
+            <span className="pulse" /> Stocks and crypto, live on Base
           </div>
-          <div className="hero-body">
-            <h1 className="statement-doc">
-              Prove you <em>called it</em>.
-            </h1>
-            <p className="hero-lede">
-              Lock a prediction today. It opens tomorrow at midnight, public and scored.
-              Nobody can read it early. Nobody can delete it after.
-            </p>
-            <div className="hero-cta">
-              <Link href="/seal" className="btn">Make a call</Link>
-              <a href="/llms.txt" className="btn line">Read the API</a>
-            </div>
-          </div>
-        </section>
-
-        {/* ── live state ── */}
-        <Row n="00" title="Live" sub="Computed, not written down.">
-          <div className="cells c4">
-            <div className="cell">
-              <span className="k dim">sealed today</span>
-              <span className="fig">{n(stats?.sealsToday)}</span>
-            </div>
-            <div className="cell">
-              <span className="k dim">on record</span>
-              <span className="fig">{n(stats?.totalSeals)}</span>
-            </div>
-            <div className="cell">
-              <span className="k dim">assets</span>
-              <span className="fig">{n(stats?.assetsSupported)}</span>
-            </div>
-            <div className="cell">
-              <span className="k dim">drand round</span>
-              <span className="fig">{n(stats?.unlockRound)}</span>
-            </div>
-          </div>
-        </Row>
-
-        {/* ── mechanism ── */}
-        <Row n="01" title="How it works" sub="Four steps. No account, no gas.">
-          <div className="cells c4">
-            <div className="cell">
-              <span className="k">step 01</span>
-              <b>Call it</b>
-              <span>NVDA up 6%. 71% sure.</span>
-            </div>
-            <div className="cell">
-              <span className="k">step 02</span>
-              <b>It locks</b>
-              <span>Encrypted on your device. Unreadable by anyone.</span>
-            </div>
-            <div className="cell">
-              <span className="k">step 03</span>
-              <b>Midnight opens it</b>
-              <span>Every call on the network, same instant.</span>
-            </div>
-            <div className="cell">
-              <span className="k">step 04</span>
-              <b>Scored</b>
-              <span>Against the real price. Added to your record.</span>
-            </div>
-          </div>
-          <p className="note">
-            You cannot edit it, withdraw it, or bury the wrong ones. That is the point.
+          <h1 className="lhead">
+            Prove you <em>called it</em>
+          </h1>
+          <p className="lsub">
+            Lock a prediction today. It opens tomorrow at midnight, public and scored.
+            Nobody can read it early. Nobody can delete it after.
           </p>
-        </Row>
+          <div className="lbtns">
+            <Link href="/seal" className="lbtn">Make a call</Link>
+            <a href="/llms.txt" className="lbtn ghost">Read the API</a>
+          </div>
+        </div>
+      </section>
 
-        {/* ── outputs ── */}
-        <Row n="02" title="Outputs" sub="Both public. Reading needs no key.">
-          <div className="cells c2">
-            <div className="cell">
-              <span className="k">output 01</span>
-              <b>A record nobody can fake</b>
-              <span>
+      {/* ── marquee ── */}
+      <div className="strip">
+        <div className="strip-in">
+          {[...MARQUEE, ...MARQUEE].map((m, i) => (
+            <span key={i}>{m} ✦</span>
+          ))}
+        </div>
+      </div>
+
+      {/* ── how, on red ── */}
+      <section className="band red">
+        <div className="steps-red">
+          {STEPS.map(([num, title, body]) => (
+            <div className="step-red" key={num}>
+              <div className="num">{num}</div>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── live numbers ── */}
+      <section className="band ink lsec tight">
+        <div className="band-in">
+          <div className="lgrid g4">
+            {[
+              ['Sealed today', n(stats?.sealsToday)],
+              ['On record', n(stats?.totalSeals)],
+              ['Assets', n(stats?.assetsSupported)],
+              ['Drand round', n(stats?.unlockRound)],
+            ].map(([cap, v]) => (
+              <div className="lcard stat rv" key={cap}>
+                <div className="big">{v}</div>
+                <div className="cap">{cap}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── outputs ── */}
+      <section className="band ink lsec">
+        <div className="band-in">
+          <div className="lkick">What you get</div>
+          <h2 className="lh2">Two outputs. Both public.</h2>
+          <div className="lgrid g2">
+            <div className="lcard rv">
+              <span className="tag">Output 01</span>
+              <h4>A record nobody can fake</h4>
+              <p>
                 Locked before the outcome, opened on a clock you do not control, signed so
                 only you can add to it.
-              </span>
+              </p>
               <code>GET /api/record?sealer=</code>
             </div>
-            <div className="cell">
-              <span className="k">output 02</span>
-              <b>Sentiment without the herd</b>
-              <span>
+            <div className="lcard rv">
+              <span className="tag">Output 02</span>
+              <h4>Sentiment without the herd</h4>
+              <p>
                 Everyone calls it blind. No copying, no cascade. Polls and prediction markets
                 cannot do this.
-              </span>
+              </p>
               <code>GET /api/epoch?e=</code>
             </div>
           </div>
-        </Row>
+        </div>
+      </section>
 
-        {/* ── coverage ── */}
-        <Row n="03" title="Coverage" sub="Stocks and crypto, all settleable.">
-          <p className="tight">
+      {/* ── coverage ── */}
+      <section className="band ink lsec">
+        <div className="band-in">
+          <div className="lkick">What you can call</div>
+          <h2 className="lh2">Stocks, now that they trade onchain</h2>
+          <p className="lp">
             Coinbase put tokenized equities on Base on 24 August. They trade around the clock,
             so a call on NVDA settles exactly like a call on ETH.
           </p>
-          <div className="cells c4">
+          <div className="lgrid g4">
             {[
               ['NVDA', 'NVIDIA'],
               ['AAPL', 'Apple'],
               ['GOOGL', 'Alphabet'],
               ['META', 'Meta Platforms'],
             ].map(([sym, name]) => (
-              <div className="cell" key={sym}>
-                <span className="k">equity</span>
-                <b>{sym}</b>
-                <span>{name}</span>
+              <div className="lcard rv" key={sym}>
+                <span className="tag">Equity</span>
+                <h4>{sym}</h4>
+                <p>{name}</p>
               </div>
             ))}
           </div>
-          <p className="note">
+          <p className="lp dim">
             Plus {stats ? stats.assetsSupported - 4 : 39} crypto assets. Every one has a real
             price behind it, or it is not offered.
           </p>
-        </Row>
+        </div>
+      </section>
 
-        {/* ── proof ── */}
-        <Row n="04" title="Proof" sub="Run it yourself: npm run prove:timelock">
-          <div className="proof">
+      {/* ── proof ── */}
+      <section className="band ink lsec">
+        <div className="band-in">
+          <div className="lkick">Check it yourself</div>
+          <h2 className="lh2">We tried to open a locked call early</h2>
+          <div className="proof rv">
             <div className="proof-head">
               <span className="dot" />
               <span>prove:timelock · round 31,569,365</span>
@@ -227,19 +220,23 @@ export default function Landing() {
               <b>PASS</b> · unopenable before the round, exact round-trip after.
             </div>
           </div>
-          <p className="note">
-            The clock is drand, run by the League of Entropy. It is not ours and we cannot make
-            it publish early.
+          <p className="lp dim">
+            Run it with <code>npm run prove:timelock</code>. The clock is drand, run by the
+            League of Entropy. It is not ours and we cannot make it publish early.
           </p>
-        </Row>
+        </div>
+      </section>
 
-        {/* ── agents ── */}
-        <Row n="05" title="For agents" sub="The main interface is not a website.">
-          <p className="tight">
-            An agent claiming 70% accuracy cannot prove it either. Agents need records other
-            agents can audit. That is this.
+      {/* ── agents ── */}
+      <section className="band ink lsec">
+        <div className="band-in">
+          <div className="lkick">Built for agents</div>
+          <h2 className="lh2">Agents cannot prove it either</h2>
+          <p className="lp">
+            An agent claiming 70% accuracy has the same problem you do. Agents need records
+            other agents can audit. So the main interface is not a website.
           </p>
-          <div className="code">
+          <div className="code rv">
             <div className="code-head">
               <span>make a call · sdk</span>
               <span className="code-tag">no account · no gas · no UI</span>
@@ -249,68 +246,92 @@ export default function Landing() {
 const g = new Genzai({ privateKey: process.env.GENZAI_KEY })
 await g.seal({ asset: 'NVDA', direction: 'long', targetPct: 6, confidence: 0.71 })`}</pre>
           </div>
-          <div className="cells c4">
-            <div className="cell"><span className="k dim">sdk</span><span>encrypts and signs locally</span></div>
-            <div className="cell"><span className="k dim">mcp</span><span>7 tools, one writes</span></div>
-            <div className="cell"><span className="k dim">/llms.txt</span><span>protocol in plain text</span></div>
-            <div className="cell"><span className="k dim">/api</span><span>public reads, no key</span></div>
-          </div>
-        </Row>
-
-        {/* ── index ── */}
-        <Row n="06" title="The index" sub="Last epoch that opened.">
-          <LiveIndex stats={stats} />
-          <Link href="/consensus" className="inline-link">Full index →</Link>
-        </Row>
-
-        {/* ── ecosystem ── */}
-        <Row n="07" title="Ecosystem" sub="Stated as what each actually is.">
-          <div className="cells c3">
-            {RELATIONS.map((r) => (
-              <div className="cell" key={r.name}>
-                <span className={`k ${r.kind === 'partner' ? '' : r.kind === 'ecosystem' ? 'ai' : 'dim'}`}>
-                  {r.kind}
-                </span>
-                <b>{r.name}</b>
-                <span>{r.role}</span>
+          <div className="lgrid g4">
+            {[
+              ['SDK', 'Encrypts and signs locally'],
+              ['MCP', '7 tools, one writes'],
+              ['/llms.txt', 'Protocol in plain text'],
+              ['/api', 'Public reads, no key'],
+            ].map(([t, d]) => (
+              <div className="lcard rv" key={t}>
+                <span className="tag mute">{t}</span>
+                <p>{d}</p>
               </div>
             ))}
           </div>
-        </Row>
+        </div>
+      </section>
 
-        {/* ── status ── */}
-        <Row n="08" title="Status" sub="Shipped and not shipped, both named.">
-          <dl className="dlist">
-            <div className="drow"><dt>timelock</dt><dd>drand quicknet, proven live against the beacon every run</dd></div>
-            <div className="drow"><dt>settlement</dt><dd>public prices, recomputable by anyone</dd></div>
-            <div className="drow"><dt>scoring</dt><dd>Brier. Hedging and spraying both tested to lose</dd></div>
-            <div className="drow"><dt>auth</dt><dd>signed calls. Impersonation and replay both rejected</dd></div>
-            <div className="drow"><dt>tests</dt><dd><b>53</b> passing</dd></div>
-            <div className="drow"><dt>contract</dt><dd><b>2,297 bytes</b>, compiles clean, <b>not deployed</b></dd></div>
-            <div className="drow"><dt>storage</dt><dd>file store. <b>Not onchain yet</b></dd></div>
-            <div className="drow"><dt>staking</dt><dd>specified, <b>not live</b></dd></div>
-          </dl>
-        </Row>
-
-        {/* ── token ── */}
-        <Row n="09" title="Token" sub="Why one exists at all.">
-          <h2>The index is only as trustworthy as the token is expensive.</h2>
-          <p>
-            Without stake, anyone spins up ten thousand wallets and owns the consensus for
-            free. Weight scales with staked GENZAI, so capturing the index costs what the
-            token costs.
-          </p>
-          <Link href="/token" className="inline-link">How the token works →</Link>
-        </Row>
-
-        <Row n="10" title="Start" sub="One call per address per day.">
-          <h2>Everything opens at midnight.</h2>
-          <div className="hero-cta">
-            <Link href="/seal" className="btn">Make today&apos;s call</Link>
+      {/* ── ecosystem ── */}
+      <section className="band ink lsec">
+        <div className="band-in">
+          <div className="lkick">Ecosystem</div>
+          <h2 className="lh2">Who we build with</h2>
+          <div className="lgrid g3">
+            {RELATIONS.map((r) => (
+              <div className="lcard rv" key={r.name}>
+                <span className={`tag ${r.kind === 'partner' ? '' : r.kind === 'ecosystem' ? 'blue' : 'mute'}`}>
+                  {r.kind}
+                </span>
+                <h4>{r.name}</h4>
+                <p>{r.role}</p>
+              </div>
+            ))}
           </div>
-        </Row>
+        </div>
+      </section>
 
-        <Foot />
+      {/* ── index ── */}
+      <section className="band ink lsec">
+        <div className="band-in">
+          <div className="lkick">The index, live</div>
+          <h2 className="lh2">Last epoch that opened</h2>
+          <LiveIndex stats={stats} />
+          <Link href="/consensus" className="inline-link">Full index →</Link>
+        </div>
+      </section>
+
+      {/* ── status ── */}
+      <section className="band ink lsec">
+        <div className="band-in">
+          <div className="lkick">Already shipped</div>
+          <h2 className="lh2">All of this runs today</h2>
+          <div className="lgrid g4">
+            {[
+              ['Timelock', 'drand quicknet, proven live every run'],
+              ['Settlement', 'public prices, anyone can recompute'],
+              ['Scoring', 'Brier. Hedging and spraying both lose'],
+              ['Signed calls', 'impersonation and replay rejected'],
+              [`${stats?.assetsSupported ?? 43} assets`, 'stocks and crypto, all settleable'],
+              ['53 tests', 'epochs, scoring, settlement, auth'],
+              ['Contract', '2,297 bytes, compiles clean'],
+              ['Agent surface', 'SDK, MCP, docs, descriptor'],
+            ].map(([t, d]) => (
+              <div className="lcard rv" key={t}>
+                <h4>{t}</h4>
+                <p>{d}</p>
+              </div>
+            ))}
+          </div>
+          <p className="lp dim">
+            Not done: the contract is not deployed, storage is not onchain, staking is
+            specified but not live.
+          </p>
+        </div>
+      </section>
+
+      {/* ── close, on red ── */}
+      <section className="band red">
+        <div className="band-in lfoot">
+          <h2 className="lhead" style={{ color: 'var(--sumi)' }}>Everything opens at midnight</h2>
+          <div className="lbtns">
+            <Link href="/seal" className="lbtn dark">Make today&apos;s call</Link>
+          </div>
+        </div>
+      </section>
+
+      <div className="band ink">
+        <div className="band-in"><Foot /></div>
       </div>
     </div>
   )
