@@ -160,7 +160,7 @@ export function hankoSvg(opts: HankoOptions): string {
   const stacked = r() < 0.45          // 現在 in tategaki rather than 現 alone
   const chip = r() < 0.55 ? Math.floor(r() * 4) : -1
   const breaks = 1 + Math.floor(r() * 3)
-  const pressure = 0.82 + r() * 0.18  // how hard it was pressed
+  const pressure = 0.5 + r() * 0.5    // how hard it was pressed
 
   /* record, everything that grows */
   const calls = Math.max(0, rec.calls)
@@ -251,11 +251,14 @@ export function hankoSvg(opts: HankoOptions): string {
          leaves gaps. This is what stops it reading as a red rectangle. -->
     <filter id="imp${uid}" x="-25%" y="-25%" width="150%" height="150%">
       <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="4" seed="${base % 900}" result="edge"/>
-      <feDisplacementMap in="SourceGraphic" in2="edge" scale="3.0" xChannelSelector="R" yChannelSelector="G" result="frayed"/>
-      <feTurbulence type="fractalNoise" baseFrequency="0.055 0.075" numOctaves="5" seed="${(base >> 7) % 900}" result="blot"/>
+      <feDisplacementMap in="SourceGraphic" in2="edge" scale="3.6" xChannelSelector="R" yChannelSelector="G" result="frayed"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.085 0.11" numOctaves="5" seed="${(base >> 7) % 900}" result="blot"/>
       <feColorMatrix in="blot" type="luminanceToAlpha" result="blotA"/>
+      <!-- Low values sit in the middle buckets because fractalNoise luminance
+           clusters there, so this is where most of the ink is. One bucket is 0,
+           which punches real holes rather than thinning the colour. -->
       <feComponentTransfer in="blotA" result="mask">
-        <feFuncA type="discrete" tableValues="1 1 1 ${pressure.toFixed(2)} 1 1 0.72 1 1 1"/>
+        <feFuncA type="discrete" tableValues="1 0.95 0.7 0.35 ${pressure.toFixed(2)} 0.2 0.55 0 0.8 1"/>
       </feComponentTransfer>
       <feComposite in="frayed" in2="mask" operator="in"/>
     </filter>
