@@ -160,6 +160,12 @@ export function hankoSvg(opts: HankoOptions): string {
   const rec: HankoRecord = opts.record ?? { calls: 0, streak: 0, skill: 0 }
   const isFounding = typeof founding === 'number'
   const mottle = Math.max(0, Math.min(1, opts.mottle ?? 1))
+  // feTurbulence baseFrequency is in user-space units, so a 300-unit viewBox
+  // rasterised at 2048px stretches every noise feature by ~7x and the grain
+  // turns into blobs. Scaling frequency with the render size keeps the texture
+  // identical whether it is a 32px favicon or a 2048px still.
+  const fs = Math.max(0.35, size / 300)
+  const bf = (n: number) => (n * fs).toFixed(3)
   const drawGlyph = opts.glyph !== false
 
   const base = seedFrom(address)
@@ -284,9 +290,9 @@ export function hankoSvg(opts: HankoOptions): string {
          in, which eats holes in the ink the way stone that never touched paper
          leaves gaps. This is what stops it reading as a red rectangle. -->
     <filter id="imp${uid}" x="-25%" y="-25%" width="150%" height="150%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="4" seed="${base % 900}" result="edge"/>
+      <feTurbulence type="fractalNoise" baseFrequency="${bf(0.55)}" numOctaves="4" seed="${base % 900}" result="edge"/>
       <feDisplacementMap in="SourceGraphic" in2="edge" scale="3.6" xChannelSelector="R" yChannelSelector="G" result="frayed"/>
-      <feTurbulence type="fractalNoise" baseFrequency="0.085 0.11" numOctaves="5" seed="${(base >> 7) % 900}" result="blot"/>
+      <feTurbulence type="fractalNoise" baseFrequency="${bf(0.085)} ${bf(0.11)}" numOctaves="5" seed="${(base >> 7) % 900}" result="blot"/>
       <feColorMatrix in="blot" type="luminanceToAlpha" result="blotA"/>
       <!-- Low values sit in the middle buckets because fractalNoise luminance
            clusters there, so this is where most of the ink is. One bucket is 0,

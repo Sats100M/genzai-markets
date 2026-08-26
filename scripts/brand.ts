@@ -59,7 +59,7 @@ async function main() {
   const seal = hankoSvg({
     address: HOUSE,
     record: { calls: 120, streak: 0, skill: 0.2 },
-    size: 1000, shape: 'round', glyph: false, mottle: 0.42,
+    size: 2048, shape: 'round', glyph: false, mottle: 0.42,
   })
   const sealSrc = dataUri(seal)
 
@@ -187,7 +187,43 @@ async function main() {
       ),
     )
 
+  /* ─────────── HD profile pictures ─────────── */
+  // For video and anywhere the 400px avatar would be upscaled. Two variants:
+  // one on ink for use as a plain profile picture, one with a transparent
+  // surround so it can be laid over footage.
+  //
+  // The transparent version gets a solid vermillion disc behind the stone.
+  // Without it the mottling punches holes clean through to whatever is behind,
+  // and a seal you can see the video through reads as a mistake.
+  const pfp = (px: number, transparent: boolean) =>
+    h(
+      'div',
+      {
+        style: {
+          width: px, height: px, display: 'flex',
+          alignItems: 'center', justifyContent: 'center',
+          position: 'relative',
+          ...(transparent ? {} : { background: C.sumi }),
+        },
+      },
+      transparent
+        ? h('div', {
+            style: {
+              position: 'absolute', width: Math.round(px * 0.63), height: Math.round(px * 0.63),
+              borderRadius: px, background: C.shu, display: 'flex',
+            },
+          })
+        : null,
+      h(
+        'div',
+        { style: { display: 'flex', position: 'relative' } },
+        mark(Math.round(px * 0.8)),
+      ),
+    )
+
   const jobs: Array<[string, ReactElement, number, number, string]> = [
+    [`${OUT}/pfp-2048.png`, pfp(2048, false), 2048, 2048, '封現在'],
+    [`${OUT}/pfp-2048-transparent.png`, pfp(2048, true), 2048, 2048, '封現在'],
     [`${OUT}/x-avatar.png`, avatar, 400, 400, '封現在'],
     [`${OUT}/x-cover.png`, cover, 1500, 500, '封現在'],
     [`${APP}/icon.png`, icon(512), 512, 512, '現'],

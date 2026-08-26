@@ -11,11 +11,15 @@ import { useState } from 'react'
  * partnerships. Base and Virtuals are where this lives. Coinbase and drand are
  * infrastructure it consumes.
  *
- * Logos are drop-in. Put an official brand asset at the `logo` path under
- * public/ and it appears; if the file is missing the card falls back to its
- * wordmark rather than showing a broken image. That fallback is deliberate:
- * a redrawn approximation of somebody else's trademark looks worse than type
- * and misrepresents them, so the real asset is the only thing accepted here.
+ * Logos are official brand assets, each checked by eye against the source
+ * rather than trusted from a URL. A missing file falls back to the wordmark
+ * instead of a broken image, and only the real asset is ever accepted: a
+ * redrawn approximation of somebody else's trademark misrepresents them.
+ *
+ * They sit on a light tile because they were drawn for light backgrounds and
+ * do not share a convention. Virtuals ships on a pale gradient and Allora is a
+ * near-black disc, so on ink one would glow and the other would disappear. A
+ * neutral chip renders every mark the way its owner intended.
  */
 
 export interface Relation {
@@ -27,15 +31,15 @@ export interface Relation {
 }
 
 export const PARTNERS: Relation[] = [
-  { name: 'Chainlink', role: 'Oracle infrastructure', href: 'https://chain.link', logo: '/logos/chainlink.svg' },
-  { name: 'Allora Labs', role: 'Decentralised inference', href: 'https://allora.network', logo: '/logos/allora.svg' },
+  { name: 'Chainlink', role: 'Oracle infrastructure', href: 'https://chain.link', logo: '/logos/chainlink.png' },
+  { name: 'Allora Labs', role: 'Decentralised inference', href: 'https://allora.network', logo: '/logos/allora.png' },
 ]
 
 export const BUILT_ON: Relation[] = [
-  { name: 'Base', role: 'Default chain', href: 'https://base.org', logo: '/logos/base.svg' },
-  { name: 'Virtuals', role: 'Where GENZAI launched', href: 'https://virtuals.io', logo: '/logos/virtuals.svg' },
-  { name: 'Coinbase', role: 'Tokenized equities', href: 'https://www.coinbase.com', logo: '/logos/coinbase.svg' },
-  { name: 'drand', role: 'Timelock beacon', href: 'https://drand.love', logo: '/logos/drand.svg' },
+  { name: 'Base', role: 'Default chain', href: 'https://base.org', logo: '/logos/base.png' },
+  { name: 'Virtuals', role: 'Where GENZAI launched', href: 'https://virtuals.io', logo: '/logos/virtuals.png' },
+  { name: 'Coinbase', role: 'Tokenized equities', href: 'https://www.coinbase.com', logo: '/logos/coinbase.png' },
+  { name: 'drand', role: 'Timelock beacon', href: 'https://drand.love', logo: '/logos/drand.png' },
 ]
 
 function Card({ r }: { r: Relation }) {
