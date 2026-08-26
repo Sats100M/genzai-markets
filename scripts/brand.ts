@@ -26,6 +26,8 @@ import { hankoSvg } from '../lib/hanko.ts'
 import { cardFonts, C } from '../lib/card-font.ts'
 
 const OUT = 'brand'
+/** Next serves app/icon.png as the favicon automatically. */
+const APP = 'app'
 
 /** The house seal. A fixed address, so the brand mark never changes. */
 const HOUSE = '0x67656e7a61690000000000000000000000000000'
@@ -103,11 +105,11 @@ async function main() {
   // The lower left is left empty for the avatar and profile text X overlays.
   // X trims the top and bottom of a header and overlays the avatar and profile
   // text across the lower left, and mobile crops harder still. So everything
-  // load-bearing sits inside a centred band, roughly y 150..340, and the lower
-  // left is left empty rather than decorated and then covered up.
+  // sits in a centred band and the lower left is left empty.
   //
-  // No wordmark: the profile name sits directly under this, so spending the
-  // header on the name again wastes the one line anyone actually reads.
+  // Text only. No wordmark and no seal: the avatar directly below already
+  // carries the mark, and the profile name already carries the name, so the
+  // header spends its whole width on the one line nobody else is saying.
   const cover = h(
     'div',
     {
@@ -119,7 +121,7 @@ async function main() {
     // vermillion edge, which survives any horizontal crop
     h('div', {
       style: {
-        position: 'absolute', right: 0, top: 0, width: 12, height: 500,
+        position: 'absolute', right: 0, top: 0, width: 14, height: 500,
         background: C.shu, display: 'flex',
       },
     }),
@@ -128,7 +130,7 @@ async function main() {
       'div',
       {
         style: {
-          position: 'absolute', left: 104, top: 168,
+          position: 'absolute', left: 108, top: 150,
           display: 'flex', flexDirection: 'column',
         },
       },
@@ -136,8 +138,8 @@ async function main() {
         'div',
         {
           style: {
-            fontSize: 100, fontFamily: 'Mincho', fontWeight: 700,
-            color: C.kinari, letterSpacing: -2, display: 'flex', lineHeight: 1,
+            fontSize: 124, fontFamily: 'Mincho', fontWeight: 700,
+            color: C.kinari, letterSpacing: -3, display: 'flex', lineHeight: 1,
           },
         },
         'Prove you called it.',
@@ -146,33 +148,55 @@ async function main() {
         'div',
         {
           style: {
-            fontSize: 31, fontFamily: 'Mono', color: C.shu,
-            display: 'flex', marginTop: 30, letterSpacing: 0.5,
+            fontSize: 34, fontFamily: 'Mono', color: C.shu,
+            display: 'flex', marginTop: 32, letterSpacing: 0.5,
           },
         },
         'Locked before the move. Opened at midnight. Scored.',
       ),
     ),
-
-    h(
-      'div',
-      { style: { position: 'absolute', right: 128, top: 122, display: 'flex' } },
-      mark(256),
-    ),
   )
 
+  /* ─────────── favicon ─────────── */
+  // Deliberately not the full seal. At 16px the frayed edge, the rim ticks and
+  // the mottling all collapse into noise, so the favicon is the same idea drawn
+  // flat: solid vermillion field, character in negative, nothing else.
+  const icon = (px: number) =>
+    h(
+      'div',
+      {
+        style: {
+          width: px, height: px, display: 'flex',
+          alignItems: 'center', justifyContent: 'center',
+          background: C.shu,
+        },
+      },
+      h(
+        'div',
+        {
+          style: {
+            display: 'flex', fontSize: Math.round(px * 0.72),
+            fontFamily: 'Mincho', fontWeight: 700, color: C.sumi, lineHeight: 1,
+          },
+        },
+        '現',
+      ),
+    )
+
   const jobs: Array<[string, ReactElement, number, number, string]> = [
-    ['x-avatar.png', avatar, 400, 400, '封現在'],
-    ['x-cover.png', cover, 1500, 500, '封現在'],
+    [`${OUT}/x-avatar.png`, avatar, 400, 400, '封現在'],
+    [`${OUT}/x-cover.png`, cover, 1500, 500, '封現在'],
+    [`${APP}/icon.png`, icon(512), 512, 512, '現'],
+    [`${APP}/apple-icon.png`, icon(180), 180, 180, '現'],
   ]
 
   for (const [name, el, w, h_, extra] of jobs) {
     const buf = await png(el, w, h_, extra)
-    await writeFile(`${OUT}/${name}`, buf)
+    await writeFile(name, buf)
     // PNG dimensions live at bytes 16..24, so this reports what was actually
     // written rather than what was asked for.
     console.log(
-      `${name.padEnd(14)} ${buf.readUInt32BE(16)}x${buf.readUInt32BE(20)}  ` +
+      `${name.padEnd(22)} ${buf.readUInt32BE(16)}x${buf.readUInt32BE(20)}  ` +
       `${(buf.length / 1024).toFixed(1)} KB`,
     )
   }

@@ -17,7 +17,7 @@ import { DRAND_CHAIN_HASH, roundForEpoch } from './epoch.ts'
 const CHAIN_URL = `https://api.drand.sh/${DRAND_CHAIN_HASH}`
 
 let cached: HttpChainClient | undefined
-export function chainClient(): HttpChainClient {
+function chainClient(): HttpChainClient {
   if (!cached) cached = new HttpChainClient(new HttpCachingChain(CHAIN_URL))
   return cached
 }
@@ -38,11 +38,11 @@ export interface SealPayload {
   sealer: string
 }
 
-export function encodePayload(p: SealPayload): Uint8Array {
+function encodePayload(p: SealPayload): Uint8Array {
   return new TextEncoder().encode(JSON.stringify(p))
 }
 
-export function decodePayload(bytes: Uint8Array): SealPayload {
+function decodePayload(bytes: Uint8Array): SealPayload {
   return JSON.parse(new TextDecoder().decode(bytes))
 }
 
@@ -56,13 +56,6 @@ export async function sealForEpoch(payload: SealPayload, epoch: number): Promise
 /** Encrypt to an explicit round. Used by tests to target a few seconds out. */
 export async function sealForRound(payload: SealPayload, round: number): Promise<string> {
   return timelockEncrypt(round, Buffer.from(encodePayload(payload)), chainClient())
-}
-
-export class NotYetUnlockedError extends Error {
-  constructor(round: number) {
-    super(`drand round ${round} has not published yet — this seal is not openable`)
-    this.name = 'NotYetUnlockedError'
-  }
 }
 
 /**

@@ -1,16 +1,65 @@
 /*
- * Graphics layer — paper, the seal mark, motion.
+ * Shared UI.
  *
- * Additive over globals.css + site.css, inside the same two-accent language
- * (朱 vermillion, 藍 indigo, on 墨 ink). Three ideas:
- *
- *   1. 紙 (kami) — the ground is paper, not a void. Grain, fibre and a vignette
- *      so the black reads as sumi soaked into stock rather than #000 nothing.
- *   2. 印 (in) — the hanko is the product, so it is drawn like one: displaced
- *      through fractal noise so its edge bleeds, and it carries live data.
- *   3. 間 (ma) — motion arrives on the beat of the section rule, never
- *      decoratively, and all of it collapses under prefers-reduced-motion.
+ * Everything used by more than one page that is not part of the loud design
+ * system in loud.css: the asset picker, the proof readout, the code block, the
+ * index bars, scroll reveals, and the paper texture.
  */
+
+.page { min-height: 100vh; position: relative; }
+.nav-links a.on { color: var(--kinari); border-bottom-color: var(--shu); }
+.inline-link {
+  display: inline-block; margin-top: 14px; color: var(--shu);
+  font-family: var(--mono); font-size: 11px; text-decoration: none; letter-spacing: 0.14em;
+  border-bottom: 1px solid transparent; padding-bottom: 2px;
+}
+.inline-link:hover { border-bottom-color: var(--shu); }
+
+/* ─────────── index preview ─────────── */
+.preview { margin: 32px 0 18px; border-top: 1px solid var(--rule); }
+.pv-row { padding: 22px 0; border-bottom: 1px solid var(--rule); }
+.pv-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.pv-top b { font-family: var(--display); font-size: 18px; font-weight: 500; letter-spacing: 0.08em; }
+.pv-top span { font-family: var(--mono); font-size: 11.5px; color: var(--kinari-2); font-weight: 300; }
+.pv-meta {
+  font-family: var(--mono); font-size: 10px; color: var(--kinari-4);
+  margin-top: 13px; letter-spacing: 0.05em;
+}
+.pv-meta b { color: var(--kinari-2); font-weight: 400; }
+.epoch-label .live { color: var(--shu); font-size: 10px; }
+.tag {
+  font-size: 8.5px; font-weight: 500; letter-spacing: 0.22em;
+  padding: 4px 8px 4px calc(8px + 0.22em);
+}
+.tag.long { background: var(--ai-wash); color: var(--ai); }
+.tag.short { background: var(--shu-wash); color: var(--shu-bright); }
+.tape-row .tgt { color: var(--kinari-2); }
+.tape-row .cf { color: var(--kinari-4); }
+.tape-row .who { color: var(--kinari-4); margin-left: auto; font-size: 10px; }
+.note-txt {
+  width: 100%; color: var(--kinari-3); font-family: var(--display);
+  font-size: 13px; line-height: 1.7; padding-top: 4px;
+}
+.foot-links { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 24px; }
+.foot-links a {
+  color: var(--kinari-4); font-family: var(--mono); font-size: 9.5px;
+  text-decoration: none; letter-spacing: 0.2em; text-transform: uppercase;
+}
+.foot-links a:hover { color: var(--shu); }
+
+
+/* ─────────── share ─────────── */
+.share { display: flex; gap: 12px; justify-content: center; margin-top: 34px; flex-wrap: wrap; }
+.share-btn {
+  display: inline-flex; align-items: center;
+  border: 1px solid var(--rule-2); color: var(--kinari-2);
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em;
+  text-transform: uppercase; text-decoration: none;
+  padding: 12px 20px 12px calc(20px + 0.22em); transition: all 0.16s;
+}
+.share-btn:hover { border-color: var(--shu); color: var(--shu); }
+.share-btn.primary { background: var(--shu); border-color: var(--shu); color: var(--kinari); }
+.share-btn.primary:hover { background: var(--shu-bright); border-color: var(--shu-bright); color: var(--kinari); }
 
 /* ─────────── 紙 · the paper ─────────── */
 
@@ -336,4 +385,75 @@ body::before {
 .eco-card.partner i { color: var(--shu); }
 .eco-card.ecosystem i { color: var(--ai); }
 
+.seal-row {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 14px; margin-top: 28px;
+}
 
+.seal-card {
+  border: 2px solid var(--rule-2); background: var(--surface);
+  padding: 16px 14px 18px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  transition: border-color 0.16s, transform 0.16s;
+}
+.seal-card:hover { border-color: var(--shu); transform: translateY(-3px); }
+.seal-card.dark { background: var(--sumi); border-color: rgba(10,10,12,0.3); }
+.seal-card b {
+  font-family: var(--sans); font-weight: 800; font-size: 13px;
+  letter-spacing: 0.04em; color: var(--kinari); text-align: center;
+}
+.seal-card span {
+  font-size: 11.5px; line-height: 1.5; color: var(--kinari-3); text-align: center;
+}
+.seal-card span.mono {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.02em;
+  color: var(--kinari-4);
+}
+
+/* The stone sits on ground, never on a card fill, so the ink reads true. */
+.seal-slot {
+  width: 100%; display: grid; place-items: center;
+  background: var(--sumi); padding: 8px;
+}
+.seal-slot svg { display: block; width: 100%; height: auto; max-width: 200px; }
+
+.seal-row.founding .seal-slot { background: transparent; }
+
+/* ─────────── playground ─────────── */
+
+.seal-play {
+  display: grid; grid-template-columns: 300px 1fr; gap: 26px;
+  margin-top: 28px; align-items: start;
+}
+.seal-play-out {
+  border: 3px solid var(--shu); background: var(--sumi);
+  padding: 20px; display: grid; place-items: center;
+}
+.seal-play-out svg { max-width: 100%; height: auto; }
+.seal-play-in {
+  border: 2px solid var(--rule-2); background: var(--surface);
+  padding: 24px 22px 20px;
+}
+.seal-play-in .lfield:last-of-type { margin-bottom: 12px; }
+.seal-play-in input[type=range] { height: 3px; background: var(--rule-2); }
+.seal-play-in input[type=range]::-webkit-slider-thumb {
+  width: 18px; height: 18px; border-radius: 0; background: var(--shu);
+  box-shadow: 0 0 0 3px var(--surface);
+}
+.seal-play-in input[type=range]::-moz-range-thumb {
+  width: 18px; height: 18px; border-radius: 0; background: var(--shu);
+  box-shadow: 0 0 0 3px var(--surface);
+}
+.seal-play-in .why {
+  border: 2px solid var(--rule-2); background: var(--sumi);
+  padding: 12px 13px; font-family: var(--mono); font-size: 12px; margin: 0;
+}
+
+@media (max-width: 1000px) {
+  .seal-row { grid-template-columns: repeat(3, 1fr); }
+  .seal-play { grid-template-columns: 1fr; }
+  .seal-play-out { max-width: 320px; }
+}
+@media (max-width: 620px) {
+  .seal-row { grid-template-columns: repeat(2, 1fr); }
+}

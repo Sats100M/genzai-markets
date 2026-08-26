@@ -102,22 +102,3 @@ export function RevealScope() {
 
   return null
 }
-
-/* ─────────── the digits ─────────── */
-
-/**
- * HH:MM:SS with the seconds column and the colons treated separately — the
- * seconds are the only part actually moving, so they are the only part lit.
- */
-export function Digits({ label }: { label: string }) {
-  const [h, m, s] = label.split(':')
-  return (
-    <div className="digits">
-      <span>{h}</span>
-      <span className="colon">:</span>
-      <span>{m}</span>
-      <span className="colon">:</span>
-      <span className="sec">{s}</span>
-    </div>
-  )
-}

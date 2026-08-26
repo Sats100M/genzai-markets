@@ -139,8 +139,3 @@ export function assetBySymbol(symbol: string): AssetDef | undefined {
   const s = symbol.toUpperCase()
   return ASSETS.find((a) => a.symbol === s)
 }
-
-/** Assets in a group, in catalogue order. */
-export function assetsInGroup(group: AssetGroup): AssetDef[] {
-  return ASSETS.filter((a) => a.group === group)
-}

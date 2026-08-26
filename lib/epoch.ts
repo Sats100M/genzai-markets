@@ -15,7 +15,6 @@ export const DAY_SECONDS = 86_400
 export const DRAND_CHAIN_HASH = '52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971'
 export const DRAND_GENESIS = 1_692_803_367
 export const DRAND_PERIOD = 3
-export const DRAND_API = 'https://api.drand.sh/v2'
 
 /** The epoch (UTC day number) containing a given unix timestamp. */
 export function epochAt(unixSeconds: number): number {

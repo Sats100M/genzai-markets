@@ -1,11 +1,11 @@
 node_modules
 .next
-.env*.local
 *.tsbuildinfo
 next-env.d.ts
+.env*.local
 
-# Runtime seal + settlement store. Staging state, not source —
-# and it contains real sealer addresses.
+# Runtime seal and settlement store. Local state, and it holds real addresses.
 .data
 
-# Generated brand assets. Regenerate with: npm run brand
+# Compiled contract output. Regenerate with: npm run compile
+build
