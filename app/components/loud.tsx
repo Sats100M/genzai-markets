@@ -15,6 +15,7 @@ import { useReveal } from './chrome.tsx'
 const NAV = [
   { href: '/seal', label: 'Call' },
   { href: '/consensus', label: 'Index' },
+  { href: '/hanko', label: 'Hanko' },
   { href: '/token', label: 'Token' },
 ]
 

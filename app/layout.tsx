@@ -5,6 +5,7 @@ import './graphics.css'
 import './doc.css'
 import './loud.css'
 import './loud-pages.css'
+import './hanko.css'
 import { Texture } from './components/graphics.tsx'
 
 const TITLE = 'Genzai · scored calls on stocks and crypto'
