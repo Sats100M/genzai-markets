@@ -102,9 +102,12 @@ storage.
 
 ---
 
-## Commands
+## Running it
+
+No configuration. No API keys. No accounts. Clone, install, run.
 
 ```bash
+npm install
 npm run dev              # http://localhost:3000
 npm test                 # 53 tests
 npm run typecheck
@@ -117,6 +120,10 @@ npm run mcp              # MCP server over stdio
 npm run compile          # solc to build/
 npm run brand            # regenerate favicon and X assets
 ```
+
+The only environment variables anywhere are for *clients* of this service, not
+for running it: `GENZAI_PRIVATE_KEY` and `GENZAI_ENDPOINT` configure the SDK and
+the MCP server. The site and the API need nothing.
 
 ---
 
