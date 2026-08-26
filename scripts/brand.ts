@@ -169,13 +169,17 @@ async function main() {
           width: px, height: px, display: 'flex',
           alignItems: 'center', justifyContent: 'center',
           background: C.shu,
+          // Round, matching the stone. A square favicon sits inside the browser
+          // tab's own square and reads as a coloured block; a disc reads as a
+          // seal at 16px, which is the only size that matters here.
+          borderRadius: px,
         },
       },
       h(
         'div',
         {
           style: {
-            display: 'flex', fontSize: Math.round(px * 0.72),
+            display: 'flex', fontSize: Math.round(px * 0.56),
             fontFamily: 'Mincho', fontWeight: 700, color: C.sumi, lineHeight: 1,
           },
         },
