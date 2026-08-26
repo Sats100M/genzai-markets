@@ -26,6 +26,41 @@ const LINKS: Array<[string, string]> = [
   ['DexScreener', `https://dexscreener.com/base/${CONTRACT}`],
 ]
 
+/**
+ * Compact strip for the hero. Same address, same links, one line.
+ *
+ * The address is still rendered in full: it is only shortened by CSS below the
+ * width where it stops fitting, so nobody is ever reading a prefix and a suffix
+ * on a screen wide enough to show the whole thing. Copy always takes the full
+ * value either way.
+ */
+export function TokenQuick() {
+  const [copied, setCopied] = useState(false)
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(CONTRACT)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1600)
+    } catch { /* clipboard blocked; the full address is further down the page */ }
+  }
+
+  return (
+    <div className="tokquick">
+      <button className="tokquick-ca" onClick={copy} title="Copy contract address">
+        <span className="tokquick-sym">$GENZAI</span>
+        <code>{CONTRACT}</code>
+        <span className="tokquick-copy">{copied ? 'copied' : 'copy'}</span>
+      </button>
+      <div className="tokquick-links">
+        {LINKS.map(([label, href]) => (
+          <a key={label} href={href} target="_blank" rel="noreferrer noopener">{label}</a>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export function TokenBar() {
   const [copied, setCopied] = useState(false)
 

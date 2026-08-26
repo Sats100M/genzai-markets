@@ -573,3 +573,49 @@
 @media (max-width: 620px) {
   .tokbar-links a { min-width: 50%; border-bottom: 2px solid var(--rule); }
 }
+
+/* ─────────── hero token strip ─────────── */
+/* Contract and market links at first glance. The full bar below carries the
+   same information with more room; this exists so nobody has to scroll to
+   find the address. */
+
+.tokquick {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-top: 30px; max-width: 780px;
+}
+.tokquick-ca {
+  display: flex; align-items: center; gap: 11px; min-width: 0;
+  background: var(--surface); border: 2px solid var(--rule-2);
+  padding: 10px 12px; cursor: pointer; text-align: left;
+  transition: border-color 0.14s;
+}
+.tokquick-ca:hover { border-color: var(--shu); }
+.tokquick-sym {
+  font-family: var(--sans); font-weight: 800; font-size: 11px;
+  letter-spacing: 0.1em; color: var(--shu); flex: none;
+}
+.tokquick-ca code {
+  font-family: var(--mono); font-size: 11.5px; color: var(--kinari-2);
+  letter-spacing: 0; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; min-width: 0;
+}
+.tokquick-copy {
+  flex: none; font-family: var(--sans); font-weight: 800; font-size: 9px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--sumi); background: var(--shu); padding: 4px 8px;
+}
+.tokquick-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.tokquick-links a {
+  text-decoration: none; padding: 9px 13px;
+  border: 2px solid var(--rule-2);
+  font-family: var(--sans); font-weight: 800; font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--kinari-3);
+  transition: all 0.14s;
+}
+.tokquick-links a:hover { border-color: var(--shu); background: var(--shu); color: var(--sumi); }
+
+@media (max-width: 760px) {
+  .tokquick-ca { width: 100%; }
+  .tokquick-links { width: 100%; }
+  .tokquick-links a { flex: 1; text-align: center; }
+}

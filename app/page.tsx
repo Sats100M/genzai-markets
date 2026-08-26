@@ -6,7 +6,7 @@ import { LoudBar } from './components/loud.tsx'
 import { RevealScope } from './components/graphics.tsx'
 import { useStats } from './components/stats.tsx'
 import { Partners } from './components/partners.tsx'
-import { TokenBar } from './components/token-bar.tsx'
+import { TokenBar, TokenQuick } from './components/token-bar.tsx'
 
 /**
  * The landing page, loud.
@@ -52,6 +52,7 @@ export default function Landing() {
             <Link href="/seal" className="lbtn">Make a call</Link>
             <a href="/llms.txt" className="lbtn ghost">Read the API</a>
           </div>
+          <TokenQuick />
         </div>
       </section>
 
