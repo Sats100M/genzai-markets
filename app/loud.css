@@ -493,3 +493,83 @@
   .lpager-mid { order: -1; width: 100%; border-left: 0; border-right: 0; border-bottom: 2px solid var(--rule-2); }
   .lrow-meta { gap: 12px; }
 }
+
+/* ─────────── token bar ─────────── */
+/* The contract address is the one thing here somebody might paste into a
+   wallet, so it is shown in full and copying it is one click. */
+
+.tokbar {
+  border: 3px solid var(--shu); background: var(--surface);
+  margin: 30px 0 22px; max-width: 760px;
+}
+.tokbar-head {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 20px; background: var(--shu); color: var(--sumi);
+}
+.tokbar-sym {
+  font-family: var(--sans); font-weight: 1000; font-size: 17px;
+  letter-spacing: 0.02em;
+}
+.tokbar-chain {
+  margin-left: auto; font-family: var(--sans); font-weight: 800;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  opacity: 0.72;
+}
+.tokbar-ca {
+  width: 100%; display: flex; align-items: center; gap: 14px;
+  background: var(--sumi); border: 0; border-bottom: 2px solid var(--rule);
+  padding: 18px 20px; cursor: pointer; text-align: left;
+}
+.tokbar-ca:hover { background: #000; }
+.tokbar-ca code {
+  font-family: var(--mono); font-size: 13px; color: var(--kinari);
+  word-break: break-all; line-height: 1.5; letter-spacing: 0;
+}
+.tokbar-copy {
+  margin-left: auto; flex: none;
+  font-family: var(--sans); font-weight: 800; font-size: 10px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--sumi); background: var(--shu); padding: 6px 11px;
+}
+.tokbar-links { display: flex; flex-wrap: wrap; }
+.tokbar-links a {
+  flex: 1; min-width: 130px; text-align: center;
+  padding: 14px 12px; text-decoration: none;
+  border-right: 2px solid var(--rule);
+  font-family: var(--sans); font-weight: 800; font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--kinari-2);
+  transition: background 0.14s, color 0.14s;
+}
+.tokbar-links a:last-child { border-right: 0; }
+.tokbar-links a:hover { background: var(--shu); color: var(--sumi); }
+
+/* ─────────── partner logos ─────────── */
+
+.plabel {
+  font-family: var(--sans); font-weight: 800; font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--kinari-4); margin: 34px 0 -14px;
+}
+.plogo {
+  border: 2px solid var(--rule-2); background: var(--surface);
+  padding: 24px 20px; text-decoration: none;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  transition: border-color 0.16s, transform 0.16s;
+}
+.plogo:hover { border-color: var(--shu); transform: translateY(-3px); }
+.plogo-mark {
+  height: 40px; display: flex; align-items: center; justify-content: center;
+}
+.plogo-mark img { max-height: 40px; max-width: 150px; width: auto; height: auto; }
+.plogo-word {
+  font-family: var(--sans); font-weight: 800; font-size: 19px;
+  letter-spacing: -0.01em; color: var(--kinari);
+}
+.plogo-role {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
+  color: var(--kinari-4); text-align: center;
+}
+
+@media (max-width: 620px) {
+  .tokbar-links a { min-width: 50%; border-bottom: 2px solid var(--rule); }
+}

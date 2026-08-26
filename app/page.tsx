@@ -1,11 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { Foot, useReveal } from './components/chrome.tsx'
+import { LoudBar } from './components/loud.tsx'
 import { RevealScope } from './components/graphics.tsx'
-import { LiveIndex, useStats } from './components/stats.tsx'
-import { RELATIONS } from './components/ecosystem.tsx'
+import { useStats } from './components/stats.tsx'
+import { Partners } from './components/partners.tsx'
+import { TokenBar } from './components/token-bar.tsx'
 
 /**
  * The landing page, loud.
@@ -17,35 +18,6 @@ import { RELATIONS } from './components/ecosystem.tsx'
  * alternate ink and red so the page has rhythm visible from across a room.
  */
 
-function Bar({ label, epoch }: { label: string; epoch: number }) {
-  const path = usePathname()
-  const nav = [
-    { href: '/seal', label: 'Call' },
-    { href: '/consensus', label: 'Index' },
-    { href: '/token', label: 'Token' },
-  ]
-  return (
-    <div className="lbar">
-      <div className="lbar-in">
-        <Link href="/" className="lbar-brand">
-          <span className="lbar-mark">現</span>
-          <span className="lbar-name">GENZAI</span>
-        </Link>
-        <nav className="lbar-nav">
-          {nav.map((x) => (
-            <Link key={x.href} href={x.href} className={path === x.href ? 'on' : ''}>{x.label}</Link>
-          ))}
-        </nav>
-        <div className="lbar-live">
-          <span className="pulse" />
-          <span>EPOCH {epoch}</span>
-          <b>{label}</b>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 const STEPS = [
   ['01', 'Call it', 'NVDA up 6%. 71% sure.'],
   ['02', 'It locks', 'Encrypted on your device. Unreadable by anyone.'],
@@ -53,23 +25,14 @@ const STEPS = [
   ['04', 'Scored', 'Against the real price. Onto your record.'],
 ]
 
-const MARQUEE = [
-  'LOCKED BEFORE THE MOVE',
-  'OPENED AT 00:00 UTC',
-  'SCORED AGAINST THE PRINT',
-  'NOBODY READS IT EARLY',
-  'NOBODY DELETES IT AFTER',
-]
 
 export default function Landing() {
-  const { epoch, label } = useReveal()
   const stats = useStats()
-  const n = (v?: number) => (v === undefined ? '..' : v.toLocaleString())
 
   return (
     <div className="page">
       <RevealScope />
-      <Bar label={label} epoch={epoch} />
+      <LoudBar />
 
       {/* ── hero ── */}
       <section className="band ink lhero">
@@ -92,15 +55,6 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ── marquee ── */}
-      <div className="strip">
-        <div className="strip-in">
-          {[...MARQUEE, ...MARQUEE].map((m, i) => (
-            <span key={i}>{m} ✦</span>
-          ))}
-        </div>
-      </div>
-
       {/* ── how, on red ── */}
       <section className="band red">
         <div className="steps-red">
@@ -111,25 +65,6 @@ export default function Landing() {
               <p>{body}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* ── live numbers ── */}
-      <section className="band ink lsec tight">
-        <div className="band-in">
-          <div className="lgrid g4">
-            {[
-              ['Sealed today', n(stats?.sealsToday)],
-              ['On record', n(stats?.totalSeals)],
-              ['Assets', n(stats?.assetsSupported)],
-              ['Drand round', n(stats?.unlockRound)],
-            ].map(([cap, v]) => (
-              <div className="lcard stat rv" key={cap}>
-                <div className="big">{v}</div>
-                <div className="cap">{cap}</div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -262,32 +197,27 @@ await g.seal({ asset: 'NVDA', direction: 'long', targetPct: 6, confidence: 0.71 
         </div>
       </section>
 
-      {/* ── ecosystem ── */}
+      {/* ── token ── */}
       <section className="band ink lsec">
         <div className="band-in">
-          <div className="lkick">Ecosystem</div>
-          <h2 className="lh2">Who we build with</h2>
-          <div className="lgrid g3">
-            {RELATIONS.map((r) => (
-              <div className="lcard rv" key={r.name}>
-                <span className={`tag ${r.kind === 'partner' ? '' : r.kind === 'ecosystem' ? 'blue' : 'mute'}`}>
-                  {r.kind}
-                </span>
-                <h4>{r.name}</h4>
-                <p>{r.role}</p>
-              </div>
-            ))}
-          </div>
+          <div className="lkick">The token</div>
+          <h2 className="lh2">Stake secures the index</h2>
+          <p className="lp">
+            Without stake, anyone spins up ten thousand wallets and owns the consensus for
+            free. Weight scales with staked GENZAI, so capturing the index costs what the
+            token costs.
+          </p>
+          <TokenBar />
+          <Link href="/token" className="inline-link">How the token works →</Link>
         </div>
       </section>
 
-      {/* ── index ── */}
+      {/* ── partners ── */}
       <section className="band ink lsec">
         <div className="band-in">
-          <div className="lkick">The index, live</div>
-          <h2 className="lh2">Last epoch that opened</h2>
-          <LiveIndex stats={stats} />
-          <Link href="/consensus" className="inline-link">Full index →</Link>
+          <div className="lkick">Partners</div>
+          <h2 className="lh2">Who we build with</h2>
+          <Partners />
         </div>
       </section>
 
