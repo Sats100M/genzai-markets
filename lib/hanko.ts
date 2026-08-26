@@ -47,6 +47,19 @@ export interface HankoOptions {
   size?: number
   /** Founding Seals are the scarce, transferable edition. See FOUNDING_SUPPLY. */
   founding?: number
+  /**
+   * Coverage loss, 0..1. Full strength reads well large and turns to static at
+   * avatar size, so anything rendered small should dial this down.
+   */
+  mottle?: number
+  /**
+   * Draw the character. Off when the caller supplies its own glyph layer, which
+   * is what the brand assets do: SVG <text> needs a font, and a font is exactly
+   * what a rasterizer outside a browser does not have.
+   */
+  glyph?: boolean
+  /** Force the stone shape rather than deriving it from the address. */
+  shape?: 'square' | 'round'
 }
 
 /** Marks stop accumulating here, so a decade-old seal stays legible. */
@@ -146,6 +159,8 @@ export function hankoSvg(opts: HankoOptions): string {
   const { address, size = 300, founding } = opts
   const rec: HankoRecord = opts.record ?? { calls: 0, streak: 0, skill: 0 }
   const isFounding = typeof founding === 'number'
+  const mottle = Math.max(0, Math.min(1, opts.mottle ?? 1))
+  const drawGlyph = opts.glyph !== false
 
   const base = seedFrom(address)
   const r = rng(seedFrom(address + (isFounding ? `#${founding}` : '')))
@@ -156,7 +171,8 @@ export function hankoSvg(opts: HankoOptions): string {
   const frameW = 6 + Math.round(r() * 4)
   const jitter = 3 + r() * 3
   const inset = 24 + Math.round(r() * 5)
-  const round = r() < 0.22            // some stones are cut round
+  const rShape = r() < 0.22           // some stones are cut round
+  const round = opts.shape ? opts.shape === 'round' : rShape
   const stacked = r() < 0.45          // 現在 in tategaki rather than 現 alone
   const chip = r() < 0.55 ? Math.floor(r() * 4) : -1
   const breaks = 1 + Math.floor(r() * 3)
@@ -185,7 +201,7 @@ export function hankoSvg(opts: HankoOptions): string {
   /* The frame, broken in a few places. A cast seal is unbroken; a carved one
      always loses a little of its border, and that is most of what makes an
      impression look real. */
-  const per = 4 * box
+  const per = round ? Math.PI * box : 4 * box
   const dash: number[] = []
   let left = per
   for (let i = 0; i < breaks; i++) {
@@ -199,23 +215,41 @@ export function hankoSvg(opts: HankoOptions): string {
   /* Carved marks, walking the perimeter, one per call. Irregular lengths and a
      little drift off the frame line, so they read as cut rather than printed. */
   const perim: string[] = []
-  for (let i = 0; i < marks; i++) {
-    const t = (i / MAX_MARKS) * 4
-    const side = Math.floor(t)
-    const fr = t - side
-    const pad = inset + 9
-    const span = box - 18
-    const off = inset + frameW / 2 + (r() - 0.5) * 2
-    const len = 6 + r() * 7
-    const th = frameW * (0.55 + r() * 0.5)
-    let x = 0, y = 0, w = 0, h = 0
-    if (side === 0) { x = pad + fr * span; y = off - th / 2; w = len; h = th }
-    else if (side === 1) { x = S - off - th / 2; y = pad + fr * span; w = th; h = len }
-    else if (side === 2) { x = S - pad - fr * span - len; y = S - off - th / 2; w = len; h = th }
-    else { x = off - th / 2; y = S - pad - fr * span - len; w = th; h = len }
-    perim.push(
-      `<rect x="${f2(x)}" y="${f2(y)}" width="${f2(w)}" height="${f2(h)}" fill="${shubun ? '#0a0a0c' : ink}"/>`,
-    )
+  if (round) {
+    // Radial ticks set into the rim. A round stone has no corners to walk, and
+    // marks laid on a square perimeter float outside it as stray artifacts.
+    const rr = box / 2 - frameW / 2
+    for (let i = 0; i < marks; i++) {
+      const a = (i / MAX_MARKS) * Math.PI * 2 - Math.PI / 2
+      const len = 6 + r() * 7
+      const th = frameW * (0.55 + r() * 0.5)
+      const cx = 150 + Math.cos(a) * rr
+      const cy = 150 + Math.sin(a) * rr
+      const deg = (a * 180) / Math.PI
+      perim.push(
+        `<rect x="${f2(cx - len / 2)}" y="${f2(cy - th / 2)}" width="${f2(len)}" height="${f2(th)}" ` +
+        `transform="rotate(${f2(deg)} ${f2(cx)} ${f2(cy)})" fill="${shubun ? '#0a0a0c' : ink}"/>`,
+      )
+    }
+  } else {
+    for (let i = 0; i < marks; i++) {
+      const t = (i / MAX_MARKS) * 4
+      const side = Math.floor(t)
+      const fr = t - side
+      const pad = inset + 9
+      const span = box - 18
+      const off = inset + frameW / 2 + (r() - 0.5) * 2
+      const len = 6 + r() * 7
+      const th = frameW * (0.55 + r() * 0.5)
+      let x = 0, y = 0, w = 0, h = 0
+      if (side === 0) { x = pad + fr * span; y = off - th / 2; w = len; h = th }
+      else if (side === 1) { x = S - off - th / 2; y = pad + fr * span; w = th; h = len }
+      else if (side === 2) { x = S - pad - fr * span - len; y = S - off - th / 2; w = len; h = th }
+      else { x = off - th / 2; y = S - pad - fr * span - len; w = th; h = len }
+      perim.push(
+        `<rect x="${f2(x)}" y="${f2(y)}" width="${f2(w)}" height="${f2(h)}" fill="${shubun ? '#0a0a0c' : ink}"/>`,
+      )
+    }
   }
 
   /* The field */
@@ -258,7 +292,7 @@ export function hankoSvg(opts: HankoOptions): string {
            clusters there, so this is where most of the ink is. One bucket is 0,
            which punches real holes rather than thinning the colour. -->
       <feComponentTransfer in="blotA" result="mask">
-        <feFuncA type="discrete" tableValues="1 0.95 0.7 0.35 ${pressure.toFixed(2)} 0.2 0.55 0 0.8 1"/>
+        <feFuncA type="discrete" tableValues="${[1, 0.95, 0.7, 0.35, pressure, 0.2, 0.55, 0, 0.8, 1].map((v) => (1 - (1 - v) * mottle).toFixed(2)).join(' ')}"/>
       </feComponentTransfer>
       <feComposite in="frayed" in2="mask" operator="in"/>
     </filter>
@@ -271,7 +305,7 @@ export function hankoSvg(opts: HankoOptions): string {
           opacity="${shubun ? 1 : (0.5 + carve * 0.5).toFixed(2)}"/>
     ${perim.join('\n    ')}
     ${shubun ? `<path d="${innerPath}" fill="${ink}"/>` : ''}
-    ${field}
+    ${drawGlyph ? field : ''}
   </g>
   ${numEl}
 </svg>`

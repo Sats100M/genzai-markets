@@ -95,7 +95,7 @@ export async function verifySeal(auth: SealAuth): Promise<VerifyResult> {
     return {
       ok: false,
       reason:
-        'signature does not match the sealer for this epoch and ciphertext — ' +
+        'signature does not match the sealer for this epoch and ciphertext. ' +
         'sign the exact message from sealMessage(), and re-sign if either changes',
     }
   }

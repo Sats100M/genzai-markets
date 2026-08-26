@@ -14,7 +14,10 @@
     "demo:epoch": "node --experimental-strip-types scripts/demo-epoch.ts",
     "settle": "node --experimental-strip-types scripts/settle.ts",
     "mcp": "node --experimental-strip-types mcp/server.ts",
-    "agent:demo": "node --experimental-strip-types scripts/agent-demo.ts"
+    "agent:demo": "node --experimental-strip-types scripts/agent-demo.ts",
+    "brand": "node --experimental-strip-types scripts/brand.ts",
+    "e2e": "node --experimental-strip-types scripts/e2e.ts",
+    "seed:past": "node --experimental-strip-types scripts/seed-past.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.120.0",

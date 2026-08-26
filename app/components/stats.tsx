@@ -54,26 +54,6 @@ export function useStats(): Stats | null {
 
 const num = (n: number) => n.toLocaleString()
 
-/** The measure of the thing, in four numbers. */
-export function LiveStats({ stats }: { stats: Stats | null }) {
-  const cells: Array<{ v: string; l: string }> = [
-    { v: stats ? num(stats.assetsSupported) : '..', l: 'assets settleable' },
-    { v: stats ? num(stats.totalSeals) : '..', l: 'seals on record' },
-    { v: stats ? num(stats.uniqueSealers) : '..', l: 'sealers' },
-    { v: stats ? num(stats.unlockRound) : '..', l: 'drand round' },
-  ]
-  return (
-    <div className="lstats">
-      {cells.map((c) => (
-        <div className="lstat" key={c.l}>
-          <div className="lstat-v">{c.v}</div>
-          <div className="lstat-l">{c.l}</div>
-        </div>
-      ))}
-    </div>
-  )
-}
-
 /**
  * The most recent epoch that actually opened.
  *

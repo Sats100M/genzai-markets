@@ -27,28 +27,3 @@ export const RELATIONS: Relation[] = [
   { name: 'Coinbase', kind: 'infrastructure', role: 'B20 tokenized equities · price venue' },
   { name: 'drand', kind: 'infrastructure', role: 'League of Entropy · timelock beacon' },
 ]
-
-const LABEL: Record<Relation['kind'], string> = {
-  partner: 'partner',
-  ecosystem: 'ecosystem',
-  infrastructure: 'infrastructure',
-}
-
-export function Ecosystem() {
-  return (
-    <section className="eco" aria-label="Ecosystem and integrations">
-      <div className="eco-in">
-        <div className="eco-cap">partners &amp; infrastructure</div>
-        <div className="eco-grid">
-          {RELATIONS.map((r) => (
-            <div className={`eco-card ${r.kind}`} key={r.name}>
-              <b>{r.name}</b>
-              <i>{LABEL[r.kind]}</i>
-              <span>{r.role}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
