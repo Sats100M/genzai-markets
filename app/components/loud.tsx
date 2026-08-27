@@ -19,6 +19,8 @@ const NAV = [
   { href: '/token', label: 'Token' },
 ]
 
+export const TELEGRAM = 'https://t.me/genzailabs'
+
 export function LoudBar() {
   const path = usePathname()
   const { epoch, label } = useReveal()
@@ -39,6 +41,9 @@ export function LoudBar() {
           <span>EPOCH {epoch}</span>
           <b>{label}</b>
         </div>
+        <a className="lbar-tg" href={TELEGRAM} target="_blank" rel="noreferrer noopener">
+          Telegram
+        </a>
       </div>
     </div>
   )

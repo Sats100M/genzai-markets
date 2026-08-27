@@ -623,3 +623,21 @@
   .tokquick-links { width: 100%; }
   .tokquick-links a { flex: 1; text-align: center; }
 }
+
+/* ─────────── telegram ─────────── */
+/* Solid rather than another nav link: it is the only outbound call to action in
+   the bar, and it should not read as a fifth page. */
+
+.lbar-tg {
+  flex: none; margin-left: 18px; text-decoration: none;
+  background: var(--shu); color: var(--sumi);
+  font-family: var(--sans); font-weight: 800; font-size: 11px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 9px 16px; border: 2px solid var(--shu);
+  transition: background 0.14s, border-color 0.14s;
+}
+.lbar-tg:hover { background: var(--shu-bright); border-color: var(--shu-bright); }
+
+@media (max-width: 620px) {
+  .lbar-tg { margin-left: auto; padding: 8px 12px; font-size: 10px; }
+}

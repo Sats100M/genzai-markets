@@ -82,6 +82,7 @@ export function Foot() {
         <Link href="/consensus">Index</Link>
         <Link href="/hanko">Hanko</Link>
         <Link href="/token">Token</Link>
+        <a href="https://t.me/genzailabs" target="_blank" rel="noreferrer noopener">Telegram ↗</a>
         <a href="https://drand.love" target="_blank" rel="noreferrer noopener">drand ↗</a>
       </div>
     </footer>
