@@ -44,8 +44,9 @@ export function Share({ epoch, sealer }: { epoch: number; sealer?: string }) {
     ? 'Locked this before anyone could see it. Opened at 00:00 UTC.'
     : `The Genzai Index, epoch ${epoch}. Everyone called it blind. Everything opened at once.`
   const intent =
-    `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}` +
-    `&url=${encodeURIComponent('https://genzai.markets')}`
+    `https://x.com/intent/tweet?text=${encodeURIComponent(text)}` +
+    `&url=${encodeURIComponent('https://genzai.markets')}` +
+    `&via=genzailabs`
 
   return (
     <div className="share">
@@ -82,6 +83,7 @@ export function Foot() {
         <Link href="/consensus">Index</Link>
         <Link href="/hanko">Hanko</Link>
         <Link href="/token">Token</Link>
+        <a href="https://x.com/genzailabs" target="_blank" rel="noreferrer noopener">X ↗</a>
         <a href="https://t.me/genzailabs" target="_blank" rel="noreferrer noopener">Telegram ↗</a>
         <a href="https://drand.love" target="_blank" rel="noreferrer noopener">drand ↗</a>
       </div>

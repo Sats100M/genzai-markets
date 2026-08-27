@@ -23,6 +23,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
+    site: '@genzailabs',
+    creator: '@genzailabs',
     title: 'Genzai 現在',
     description: 'You can’t fake a sealed call. Everyone reveals at midnight.',
     images: ['/api/card/index'],

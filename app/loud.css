@@ -641,3 +641,19 @@
 @media (max-width: 620px) {
   .lbar-tg { margin-left: auto; padding: 8px 12px; font-size: 10px; }
 }
+
+/* ─────────── social ─────────── */
+
+.lbar-social {
+  flex: none; margin-left: 16px; display: flex; align-items: center;
+  justify-content: center; width: 34px; height: 34px;
+  border: 2px solid var(--rule-2); color: var(--kinari-2);
+  transition: all 0.14s;
+}
+.lbar-social:hover { border-color: var(--shu); background: var(--shu); color: var(--sumi); }
+.lbar-social + .lbar-tg { margin-left: 8px; }
+
+@media (max-width: 620px) {
+  .lbar-social { margin-left: auto; }
+  .lbar-social + .lbar-tg { margin-left: 8px; }
+}
